@@ -8,8 +8,8 @@
 - [Get the candlesticks for a symbol](https://github.com/sonvister/Binance/wiki/Market-Data#candlesticks).
 - [Maintain a real-time price chart cache for a symbol](https://github.com/sonvister/Binance/wiki/Market-Data#candlesticks-cache).
 - [Get the 24-hour statistics for a symbol](https://github.com/sonvister/Binance/wiki/Market-Data#24-hour-statistics).
-- [Get current prices for all symbols for a price ticker](https://github.com/sonvister/Binance/wiki/Market-Data##prices).
-- [Get best price and quantity on the order book for all symbols](https://github.com/sonvister/Binance/wiki/Market-Data##order-book-tops).
+- [Get current prices for all symbols for a price ticker](https://github.com/sonvister/Binance/wiki/Market-Data#prices).
+- [Get best price and quantity on the order book for all symbols](https://github.com/sonvister/Binance/wiki/Market-Data#order-book-tops).
 - [Get a list of all *current* symbols](https://github.com/sonvister/Binance/wiki/Market-Data##symbols).
     ##### Account (*private - API Key and Secret required*)
 - [Place a LIMIT order](#limit-order).
