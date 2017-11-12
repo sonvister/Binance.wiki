@@ -25,7 +25,7 @@ For consistency with the Binance REST API:
 - All `IEnumerable<>` data is returned in **ascending** chronological order (oldest first, newest last).
 
 ### Rate Limiting
-Built into the [`IBinanceJsonApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/Json/IBinanceJsonApi.cs) implementation is an [`IRateLimiter`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/Json/IRateLimiter.cs) that ensures the API call rate doesn't exceed a configurable threshold. By default this threshold is set to 3 calls per second. This helps provide *fair* use of the Binance API and to prevent *potentially* being disconnected or blocked.
+Built into the [`IBinanceJsonApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/Json/IBinanceJsonApi.cs) implementation is an [`IRateLimiter`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IRateLimiter.cs) that ensures the API call rate doesn't exceed a configurable threshold. By default this threshold is set to 3 calls per second. This helps provide *fair* use of the Binance API and to prevent *potentially* being disconnected or blocked.
 
 *NOTE*: Currently, the`PlaceOrderAsync` and `CancelOrderAsync` calls are not affected by the rate limiter.
 
