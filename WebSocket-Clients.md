@@ -2,7 +2,7 @@
 This library provides a complete implementation of the [Binance WebSocket API](https://www.binance.com/restapipub.html) in the following interfaces:
 
 #### Depth Endpoint
-Get real-time depth update events using [`IDepthWebSocketClient`](src/Binance/Api/WebSocket/IDepthWebSocketClient.cs).
+Get real-time depth update events using [`IDepthWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/IDepthWebSocketClient.cs).
 ```c#
 var client = serviceProvider.GetService<IDepthWebSocketClient>();
 
@@ -24,7 +24,7 @@ void OnDepthUpdateEvent(object sender, DepthUpdateEventArgs evt)
     // ...
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var client = serviceProvider.GetService<IDepthWebSocketClient>();
 
@@ -41,7 +41,7 @@ using (var controller = new TaskController())
 ```
 
 #### Candlestick Endpoint
-Get real-time candlestick events using [`ICandlestickWebSocketClient`](src/Binance/Api/WebSocket/ICandlestickWebSocketClient.cs).
+Get real-time candlestick events using [`ICandlestickWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ICandlestickWebSocketClient.cs).
 ```c#
 var client = serviceProvider.GetService<ICandlestickWebSocketClient>();
 
@@ -63,7 +63,7 @@ void OnCandlestickEvent(object sender, CandlestickEventArgs evt)
     // ...
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var client = serviceProvider.GetService<ICandlestickWebSocketClient>();
 
@@ -80,7 +80,7 @@ using (var controller = new TaskController())
 ```
 
 #### Trades Endpoint
-Get real-time aggregate trade events using [`ITradesWebSocketClient`](src/Binance/Api/WebSocket/ITradesWebSocketClient.cs).
+Get real-time aggregate trade events using [`ITradesWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ITradesWebSocketClient.cs).
 ```c#
 var client = serviceProvider.GetService<ITradesWebSocketClient>();
 
@@ -103,7 +103,7 @@ void OnAggregateTradeEvent(object sender, AggregateTradeEventArgs evt)
     // ...
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var client = serviceProvider.GetService<ITradesWebSocketClient>();
 
@@ -120,7 +120,7 @@ using (var controller = new TaskController())
 ```
 
 #### User Data Endpoint
-Get real-time account update events using [`IUserDataWebSocketClient`](src/Binance/Api/WebSocket/IUserDataWebSocketClient.cs).
+Get real-time account update events using [`IUserDataWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/IUserDataWebSocketClient.cs).
 ```c#
 var client = serviceProvider.GetService<IUserDataWebSocketClient>();
 
@@ -153,7 +153,7 @@ void OnTradeUpdateEvent(object sender, TradeUpdateEventArgs evt)
     // ...
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var client = serviceProvider.GetService<IUserDataWebSocketClient>();
 
