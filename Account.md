@@ -1,7 +1,8 @@
-### Account
+### Account [<img align="right" src="https://github.com/sonvister/Binance/blob/master/images/register.png?raw=true" width="320px" />](https://www.binance.com/register.html?ref=10899093)
 To use the following features of the API you must have a Binance account and create an API Key. If you haven't already created an account, please use my Referral ID: **10899093** when you [Sign Up](https://www.binance.com/register.html?ref=10899093).
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[![](https://github.com/sonvister/Binance/blob/master/images/register.png?raw=true)](https://www.binance.com/register.html?ref=10899093)
+
+
 
 #### Limit Order
 Create and place a new [*LIMIT* order](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitOrder.cs).
