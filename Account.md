@@ -130,3 +130,22 @@ Get [withdrawal](src/Binance/Account/Withdrawal.cs) history.
 var withdrawals = await api.GetWithdrawalsAsync(user);
 ```
 Sample console application [example](samples/BinanceConsoleApp/Controllers/GetWithdrawals.cs).
+
+#### User Stream Control
+##### Start User Stream
+Start a new user data stream.
+```c#
+var listenKey = await api.UserStreamStartAsync(user);
+```
+
+##### Keepalive User Stream
+Ping a user data stream to prevent a timeout.
+```c#
+await api.UserStreamKeepAliveAsync(user, listenKey);
+```
+
+##### Close User Stream
+Close a user data stream.
+```c#
+await api.UserStreamCloseAsync(user, listenKey);
+```
