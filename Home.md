@@ -8,13 +8,17 @@ This library provides a complete implementation of the [Binance REST API](https:
 *NOTE*: The [`IBinanceApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApi.cs) interface is `IDisposable` and does not require an API Key or Secret for instantiation. [Authentication](#authentication) information is only required where necessary.
 ```c#
 var api = serviceProvider.GetService<IBinanceApi>();
+
 // or...
+
 var api = new BinanceApi();
 ```
 Alternatively, the low-level [`IBinanceJsonApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/Json/IBinanceJsonApi.cs) interface can be used with all the same capabilities, but returns JSON instead.
 ```c#
 var jsonApi = serviceProvider.GetService<IBinanceJsonApi>();
+
 // or...
+
 var jsonApi = api.JsonApi; // ...property of IBinanceApi.
 ```
 All API methods are asynchronous with an optional `CancellationToken` parameter.
