@@ -1,4 +1,4 @@
-# Binance ![](https://github.com/sonvister/Binance/blob/master/images/logo.png?raw=true)
+# Binance Wiki ![](https://github.com/sonvister/Binance/blob/master/images/logo.png?raw=true)
 A full-featured .NET Standard 2.0 **[Binance API](https://www.binance.com/restapipub.html)** facade designed for ease of use.
 
 [![](https://img.shields.io/github/last-commit/sonvister/Binance.svg)](https://github.com/sonvister/Binance)
