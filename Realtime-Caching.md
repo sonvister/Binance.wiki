@@ -4,7 +4,7 @@ The caching classes are high-level implementations that utilize the correspondin
 *NOTE*: Multiple event listener classes can be linked to the `...Cache` implementations though the `Update` event.
 
 ##### Order Book Cache
-Use an [`IOrderBookCache`](src/Binance/Cache/IOrderBookCache.cs) (with an [`IDepthWebSocketClient`](src/Binance/Api/WebSocket/IDepthWebSocketClient.cs)) to create a real-time, synchronized order book for a symbol. Refer to the BinanceMarketDepth sample for an [additional example](samples/BinanceMarketDepth/Program.cs).
+Use an [`IOrderBookCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/IOrderBookCache.cs) (with an [`IDepthWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/IDepthWebSocketClient.cs)) to create a real-time, synchronized order book for a symbol. Refer to the BinanceMarketDepth sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/BinanceMarketDepth/Program.cs).
 ```c#
 var cache = serviceProvider.GetService<IOrderBookCache>();
 
@@ -32,7 +32,7 @@ void OnUpdateEvent(object sender, OrderBookCacheEventArgs evt)
     var price = evt.OrderBook.Top.Bid.Price;
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var cache = serviceProvider.GetService<IOrderBookCache>();
 
@@ -49,7 +49,7 @@ using (var controller = new TaskController())
 ```
 
 ##### Aggregate Trades Cache
-Use an [`IAggregateTradesCache`](src/Binance/Cache/IAggregateTradesCache.cs) (with an [`ITradesWebSocketClient`](src/Binance/Api/WebSocket/ITradesWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol. Refer to the BinanceTradeHistory sample for an [additional example](samples/BinanceTradeHistory/Program.cs).
+Use an [`IAggregateTradesCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/IAggregateTradesCache.cs) (with an [`ITradesWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ITradesWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol. Refer to the BinanceTradeHistory sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/BinanceTradeHistory/Program.cs).
 ```c#
 var cache = serviceProvider.GetService<IAggregateTradeCache>();
 
@@ -76,7 +76,7 @@ void OnUpdateEvent(object sender, AggregateTradesCacheEventArgs evt)
     var trades = evt.Trades.
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var cache = serviceProvider.GetService<IAggregateTradeCache>();
 
@@ -93,7 +93,7 @@ using (var controller = new TaskController())
 ```
 
 ##### Candlesticks Cache
-Use an [`ICandlesticksCache`](src/Binance/Cache/ICandlesticksCache.cs) (with an [`ICandlestickWebSocketClient`](src/Binance/Api/WebSocket/ICandlestickWebSocketClient.cs)) to create a real-time, synchronized price chart for a symbol. Refer to the BinancePriceChart sample for an [additional example](samples/BinancePriceChart/Program.cs).
+Use an [`ICandlesticksCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ICandlesticksCache.cs) (with an [`ICandlestickWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ICandlestickWebSocketClient.cs)) to create a real-time, synchronized price chart for a symbol. Refer to the BinancePriceChart sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/BinancePriceChart/Program.cs).
 
 ```c#
 var cache = serviceProvider.GetService<ICandlesticksCache>();
@@ -121,7 +121,7 @@ void OnUpdateEvent(object sender, CandlesticksCacheEventArgs evt)
     var candlesticks = evt.Candlesticks.
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var cache = serviceProvider.GetService<ICandlesticksCache>();
 
@@ -138,7 +138,7 @@ using (var controller = new TaskController())
 ```
 
 ##### Account Info Cache
-Use an [`IAccountInfoCache`](src/Binance/Cache/IAccountInfoCache.cs) (with an [`IUserDataWebSocketClient`](src/Binance/Api/WebSocket/IUserDataWebSocketClient.cs)) to create a real-time, synchronized account profile for a user. Refer to the following for an [additional example](samples/BinanceConsoleApp/Examples/AccountBalancesExample.cs).
+Use an [`IAccountInfoCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/IAccountInfoCache.cs) (with an [`IUserDataWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/IUserDataWebSocketClient.cs)) to create a real-time, synchronized account profile for a user. Refer to the following for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Examples/AccountBalancesExample.cs).
 
 ```c#
 var cache = serviceProvider.GetService<IAccountInfoCache>();
@@ -166,7 +166,7 @@ void OnUpdateEvent(object sender, AccountInfoCacheEventArgs evt)
     var accountInfo = evt.AccountInfo.
 }
 ```
-Optionally, you can use the `IDisposable` [`TaskController`](src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
 ```c#
 var cache = serviceProvider.GetService<IAccountInfoCache>();
 
