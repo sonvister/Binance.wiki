@@ -23,7 +23,7 @@ var candles = await api.GetCandlesticksAsync(Symbol.BTC_USDT, CandlestickInterva
 Sample console application [example with limit](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetCandlesticks.cs), [example with time range](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetCandlesticksIn.cs).
 
 #### 24-hour Statistics
-Get the [24-hour statistics](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/Symbol24HourStatistics.cs) for a symbol.
+Get the [24-hour statistics](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/SymbolStatistics.cs) for a symbol.
 ```c#
 var stats = await api.Get24HourStatisticsAsync(Symbol.BTC_USDT);
 ```
