@@ -1,5 +1,5 @@
 ### How To
-  - [Verify connection to the Binance server](https://github.com/sonvister/Binance/wiki/Connectivity) (*minimal examples*).
+- [Verify connection to the Binance server](https://github.com/sonvister/Binance/wiki/Connectivity) (*minimal examples*).
     ##### Market Data (*public*)
 - [Get the market depth (order book) for a symbol](https://github.com/sonvister/Binance/wiki/Market-Data#order-book).
 - [Maintain a real-time order book cache for a symbol](https://github.com/sonvister/Binance/wiki/Realtime-Caching#order-book-cache).
