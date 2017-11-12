@@ -1,4 +1,4 @@
-#### Real-time Caching
+#### Realtime Caching
 The caching classes are high-level implementations that utilize the corresponding WebSocket client to provide a local copy of the order book, trade history, price chart, etc. for a symbol that is also updated in real-time. Applications are notified of updates via an event handler, callback, or both.
 
 *NOTE*: Multiple event listener classes can be linked to the `...Cache` implementations though the `Update` event.
