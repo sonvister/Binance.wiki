@@ -23,5 +23,5 @@
 - [Get account trades for a symbol](https://github.com/sonvister/Binance/wiki/Account#account-trades).
 - [Submit a withdraw request](https://github.com/sonvister/Binance/wiki/Account#withdraw).
 - [Get deposit history](https://github.com/sonvister/Binance/wiki/Account#deposit-history).
-- [Get withdraw history](https://github.com/sonvister/Binance/wiki/Account#withdraw-history).
+- [Get withdraw history](https://github.com/sonvister/Binance/wiki/Account#withdrawal-history).
 - [Donate BTC to the creator of this library](https://github.com/sonvister/Binance/wiki/Account#withdraw).
