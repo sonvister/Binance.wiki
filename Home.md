@@ -3,7 +3,7 @@ A full-featured .NET Standard 2.0 **[Binance API](https://www.binance.com/restap
 
 [![](https://img.shields.io/github/last-commit/sonvister/Binance.svg)](https://github.com/sonvister/Binance)
 
-This library provides a complete implementation of the [Binance REST API](https://www.binance.com/restapipub.html) in the [`IBinanceApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApi.cs) interface. This high-level facade provides a simple abstraction to interact with the remote Binance REST API returning immutable domain objects and HTTP response status through the use of exceptions.
+This library provides a complete implementation of the [Binance REST API](https://www.binance.com/restapipub.html) in the [`IBinanceApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApi.cs) interface (a high-level facade which provides a simple abstraction to interact with the remote Binance REST API returning immutable domain objects and HTTP response status through the use of exceptions).
 
 *NOTE*: The [`IBinanceApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApi.cs) interface is `IDisposable` and does not require an API Key or Secret for instantiation. [Authentication](#authentication) information is only required where necessary.
 ```c#
