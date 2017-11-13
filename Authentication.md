@@ -1,5 +1,5 @@
 #### Authentication
-Create a user authentication instance ([`IBinanceApiUser`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApiUser.cs)) with your Binance account **API Key** and **Secret** (optional). The interface and implementation is `IDisposable` due to an internal `HMAC` used for signing requests (subsequently, the API Secret is *not stored* as a property in the [`BinanceApiUser`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/BinanceApiUser.cs) class privately or otherwise).
+Create a user authentication instance ([`IBinanceApiUser`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/User/IBinanceApiUser.cs)) with your Binance account **API Key** and **Secret** (optional). The interface and implementation is `IDisposable` due to an internal `HMAC` used for signing requests (subsequently, the API Secret is *not stored* as a property in the [`BinanceApiUser`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/User/BinanceApiUser.cs) class privately or otherwise).
 ```c#
 var user = new BinanceApiUser("<Your API Key>", "<your API Secret>");
 ```
