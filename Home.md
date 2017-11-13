@@ -29,9 +29,21 @@ For consistency with the Binance REST API:
 - All `IEnumerable<>` data is returned in **ascending** chronological order (oldest first, newest last).
 
 ### Rate Limiting
-Built into the [`IBinanceJsonApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/Json/IBinanceJsonApi.cs) implementation is an [`IRateLimiter`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IRateLimiter.cs) that ensures the API call rate doesn't exceed a configurable threshold. By default this threshold is set to 3 calls per second. This helps provide *fair* use of the Binance API and to prevent *potentially* being disconnected or blocked.
+Built into the [`IBinanceJsonApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/Json/IBinanceJsonApi.cs) implementation is an [`IRateLimiter`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/RateLimit/IRateLimiter.cs) that ensures the API call rate doesn't exceed a configurable threshold. This helps provide *fair* use of the Binance API and to prevent *potentially* being disconnected or blocked.
 
-*NOTE*: Currently, the`PlaceOrderAsync` and `CancelOrderAsync` calls are not affected by the rate limiter.
+#### *Default* Query Rate Limits
+  - Count: 1200
+  - Duration: 1 minute
+  - Burst Count: 100
+  - Burst Duration: 1 second
+
+#### *Default* Order Rate Limits
+  - Count: 100000
+  - Duration: 1 day
+  - Burst Count: 10
+  - Burst Duration: 1 minute
+
+*NOTE*: Currently, only the `Place`, `Get`, and `Cancel` order methods use the 'order' rate limiter associated with the User; all other methods use the 'query' rate limiter associated with the API.
 
 ### Configuration Options
 The following classes are used to provide configurable options: [`BinanceJsonApiOptions`](https://github.com/sonvister/Binance/blob/master/src/Binance/Options/BinanceJsonApiOptions.cs) and [`UserDataWebSocketClientOptions`](https://github.com/sonvister/Binance/blob/master/src/Binance/Options/UserDataWebSocketClientOptions.cs). The `BinanceConsoleApp` demonstrates how these options can be configured using a JSON file.
