@@ -7,8 +7,8 @@ Get real-time depth update events using [`IDepthWebSocketClient`](https://github
 var client = serviceProvider.GetService<IDepthWebSocketClient>();
 
 client.DepthUpdate += OnDepthUpdateEvent; // optional event subscribing.
-    
-var task = Task.Run(() => client.SubscribeAsync(Symbol.BTC_USDT, evt =>
+
+var task = Task.Run(() => client.StreamAsync(Symbol.BTC_USDT, evt =>
 {
     // optional inline event handler.
 }, cts.Token));
@@ -30,7 +30,7 @@ var client = serviceProvider.GetService<IDepthWebSocketClient>();
 
 using (var controller = new TaskController())
 {
-    controller.Begin(tkn => client.SubscribeAsync(Symbol.BTC_USDT,
+    controller.Begin(tkn => client.StreamAsync(Symbol.BTC_USDT,
         evt => { /* optional inline event handler. */ }, tkn),
         err => { /* optional inline exception handler. */ });
 
@@ -47,7 +47,7 @@ var client = serviceProvider.GetService<ICandlestickWebSocketClient>();
 
 client.Candlestick += OnCandlestickEvent; // optional event subscribing.
 
-var task = Task.Run(() => client.SubscribeAsync(Symbol.BTC_USDT, CandlestickInterval.Hour, evt =>
+var task = Task.Run(() => client.StreamAsync(Symbol.BTC_USDT, CandlestickInterval.Hour, evt =>
 {
     // optional inline event handler.
 }, cts.Token));
@@ -69,7 +69,7 @@ var client = serviceProvider.GetService<ICandlestickWebSocketClient>();
 
 using (var controller = new TaskController())
 {
-    controller.Begin(tkn => client.SubscribeAsync(Symbol.BTC_USDT, CandlestickInterval.Hour,
+    controller.Begin(tkn => client.StreamAsync(Symbol.BTC_USDT, CandlestickInterval.Hour,
         evt => { /* optional inline event handler. */ }, tkn),
         err => { /* optional inline exception handler. */ });
 
@@ -86,7 +86,7 @@ var client = serviceProvider.GetService<ITradesWebSocketClient>();
 
 client.AggregateTrade += OnAggregateTradeEvent; // optional event subscribing.
 
-var task = Task.Run(() => client.SubscribeAsync(Symbol.BTC_USDT, evt => 
+var task = Task.Run(() => client.StreamAsync(Symbol.BTC_USDT, evt => 
 {
     // optional inline event handler.
 }, cts.Token));
@@ -109,7 +109,7 @@ var client = serviceProvider.GetService<ITradesWebSocketClient>();
 
 using (var controller = new TaskController())
 {
-    controller.Begin(tkn => client.SubscribeAsync(Symbol.BTC_USDT,
+    controller.Begin(tkn => client.StreamAsync(Symbol.BTC_USDT,
         evt => { /* optional inline event handler. */ }, tkn),
         err => { /* optional inline exception handler. */ });
 
@@ -129,7 +129,7 @@ client.AccountUpdate += OnAccountUpdateEvent;
 client.OrderUpdate += OnOrderUpdateEvent;
 client.TradeUpdate += OnTradeUpdateEvent;
 
-var task = Task.Run(() => client.SubscribeAsync(user, evt => 
+var task = Task.Run(() => client.StreamAsync(user, evt =>
 {
     // optional inline event handler (where 'evt' is the base UserDataEventArgs type).
 }, cts.Token));
@@ -159,7 +159,7 @@ var client = serviceProvider.GetService<IUserDataWebSocketClient>();
 
 using (var controller = new TaskController())
 {
-    controller.Begin(tkn => client.SubscribeAsync(user,
+    controller.Begin(tkn => client.StreamAsync(user,
         evt => { /* optional inline event handler. */ }, tkn),
         err => { /* optional inline exception handler. */ });
 
