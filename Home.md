@@ -7,7 +7,7 @@ Compatible with **.NET Standard 2.0** and **.NET Framework 4.7.1**.
 
 This library provides a complete implementation of the [Binance REST API](https://github.com/binance-exchange/binance-official-api-docs) in the [`IBinanceApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApi.cs) interface (a high-level facade which provides a simple abstraction to interact with the remote Binance REST API returning immutable domain/value objects and HTTP response status through the use of exceptions).
 
-The library is intented to be used with dependency injection (Microsoft.Extensions.DependencyInjection) using  ServiceCollection and ServiceProvider classes, but services can also be instantiated directly with default dependencies and no logging capabilities.
+The library is intented to be used with dependency injection using  ServiceCollection and ServiceProvider classes, but services can also be instantiated directly with default dependencies and no logging capabilities.
 ```c#
 var api = serviceProvider.GetService<IBinanceApi>();
 
