@@ -43,7 +43,7 @@ Timestamps from [Binance API](https://github.com/binance-exchange/binance-offici
 ```C#
 DateTimeOffset.FromUnixTimeMilliseconds(timestamp).UtcDateTime;
 ```
-NOTE: If you want to convert **UTC** `DateTime` to a timestamp (Unix time milliseconds), use the `ToTimestamp()` extension.
+*NOTE*: If you want to convert **UTC** `DateTime` to a timestamp (Unix time milliseconds), use the `ToTimestamp()` extension.
 
 ### Rate Limiting
 Built into the [`IBinanceHttpClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceHttpClient.cs) implementation is an [`IApiRateLimiter`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/RateLimit/IApiRateLimiter.cs) that ensures the API call rate doesn't exceed a configurable threshold. This helps provide *fair* use of the Binance API and to prevent *potentially* being IP banned.
