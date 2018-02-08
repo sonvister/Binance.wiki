@@ -34,8 +34,16 @@ All API methods are asynchronous with an optional `CancellationToken` parameter.
 
 ### General Information
 For consistency with the Binance REST API:
-- All timestamp related fields are in milliseconds (Unix time).
 - All `IEnumerable<>` data is returned in **ascending** chronological order (oldest first, newest last).
+
+#### Timestamps
+All `DateTime` properties are UTC.
+
+Timestamps from [Binance API](https://github.com/binance-exchange/binance-official-api-docs) are converted from Unix time milliseconds using:
+```C#
+DateTimeOffset.FromUnixTimeMilliseconds(timestamp).UtcDateTime;
+```
+NOTE: If you want to convert **UTC** `DateTime` to a timestamp (Unix time milliseconds), use the `ToTimestamp()` extension.
 
 ### Rate Limiting
 Built into the [`IBinanceHttpClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceHttpClient.cs) implementation is an [`IApiRateLimiter`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/RateLimit/IApiRateLimiter.cs) that ensures the API call rate doesn't exceed a configurable threshold. This helps provide *fair* use of the Binance API and to prevent *potentially* being IP banned.
