@@ -53,9 +53,9 @@ public interface IJsonStream : IJsonProvider
 
     IEnumerable<string> ProvidedStreams { get; }
 
-    void Subscribe(IJsonStreamObserver observer, params string[] streamNames);
+    IJsonStream Subscribe(IJsonStreamObserver observer, params string[] streamNames);
 
-    void Unsubscribe(IJsonStreamObserver observer, params string[] streamNames);
+    IJsonStream Unsubscribe(IJsonStreamObserver observer, params string[] streamNames);
 
     Task StreamAsync(CancellationToken token);
 ```
@@ -121,7 +121,7 @@ public interface IJsonClient : IJsonStreamObserver
 {
     IEnumerable<string> ObservedStreams { get; }
 
-    void Unsubscribe();
+    IJsonClient Unsubscribe();
 }
 ```
 
@@ -135,9 +135,9 @@ public interface IAggregateTradeClient : IBinanceJsonClient
 {
     event EventHandler<AggregateTradeEventArgs> AggregateTrade;
 
-    void Subscribe(string symbol, Action<AggregateTradeEventArgs> callback);
+    IAggregateTradeClient Subscribe(string symbol, Action<AggregateTradeEventArgs> callback);
 
-    void Unsubscribe(string symbol, Action<AggregateTradeEventArgs> callback);
+    IAggregateTradeClient Unsubscribe(string symbol, Action<AggregateTradeEventArgs> callback);
 }
 ```
 
@@ -149,9 +149,9 @@ public interface ITradeClient : IBinanceJsonClient
 {
     event EventHandler<TradeEventArgs> Trade;
 
-    void Subscribe(string symbol, Action<TradeEventArgs> callback);
+    ITradeClient Subscribe(string symbol, Action<TradeEventArgs> callback);
 
-    void Unsubscribe(string symbol, Action<TradeEventArgs> callback);
+    ITradeClient Unsubscribe(string symbol, Action<TradeEventArgs> callback);
 }
 ```
 
@@ -163,9 +163,9 @@ public interface ICandlestickClient : IBinanceJsonClient
 {
     event EventHandler<CandlestickEventArgs> Candlestick;
 
-    void Subscribe(string symbol, CandlestickInterval interval, Action<CandlestickEventArgs> callback);
+    ICandlestickClient Subscribe(string symbol, CandlestickInterval interval, Action<CandlestickEventArgs> callback);
 
-    void Unsubscribe(string symbol, CandlestickInterval interval, Action<CandlestickEventArgs> callback);
+    ICandlestickClient Unsubscribe(string symbol, CandlestickInterval interval, Action<CandlestickEventArgs> callback);
 }
 ```
 
@@ -177,9 +177,9 @@ public interface ISymbolStatisticsClient : IBinanceJsonClient
 {
     event EventHandler<SymbolStatisticsEventArgs> StatisticsUpdate;
 
-    void Subscribe(Action<SymbolStatisticsEventArgs> callback, params string[] symbols);
+    ISymbolStatisticsClient Subscribe(Action<SymbolStatisticsEventArgs> callback, params string[] symbols);
 
-    void Unsubscribe(Action<SymbolStatisticsEventArgs> callback, params string[] symbols);
+    ISymbolStatisticsClient Unsubscribe(Action<SymbolStatisticsEventArgs> callback, params string[] symbols);
 }
 ```
 
@@ -191,9 +191,9 @@ public interface IDepthClient : IBinanceJsonClient
 {
     event EventHandler<DepthUpdateEventArgs> DepthUpdate;
 
-    void Subscribe(string symbol, int limit, Action<DepthUpdateEventArgs> callback);
+    IDepthClient Subscribe(string symbol, int limit, Action<DepthUpdateEventArgs> callback);
 
-    void Unsubscribe(string symbol, int limit, Action<DepthUpdateEventArgs> callback);
+    IDepthClient Unsubscribe(string symbol, int limit, Action<DepthUpdateEventArgs> callback);
 }
 ```
 
@@ -209,10 +209,10 @@ public interface IUserDataClient : IBinanceJsonClient
 
     event EventHandler<AccountTradeUpdateEventArgs> TradeUpdate;`
 
-    void Subscribe<TEventArgs>(string listenKey, IBinanceApiUser user, Action<TEventArgs> callback)
+    IUserDataClient Subscribe<TEventArgs>(string listenKey, IBinanceApiUser user, Action<TEventArgs> callback)
         where TEventArgs : UserDataEventArgs;
 
-    void Unsubscribe<TEventArgs>(string listenKey, Action<TEventArgs> callback)
+    IUserDataClient Unsubscribe<TEventArgs>(string listenKey, Action<TEventArgs> callback)
         where TEventArgs : UserDataEventArgs;
 
     void HandleListenKeyChange(string oldListenKey, string newListenKey);
