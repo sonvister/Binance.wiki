@@ -1,20 +1,20 @@
 ### Account [<img align="right" src="https://github.com/sonvister/Binance/blob/master/images/register.png?raw=true" width="200px" />](https://www.binance.com/register.html?ref=10899093)
 
-To use the following features of the API you must have a Binance account and create an API Key. If you haven't already created an account, please use my Referral ID: **10899093** when you [Sign Up](https://www.binance.com/register.html?ref=10899093).
+To use the following features of the API you must have a Binance account and create an API-Key. If you haven't already created an account, please use my Referral ID: **10899093** when you [Sign Up](https://www.binance.com/register.html?ref=10899093). It's an easy way to give back at no cost to you.
 
 #### Limit Order
 Create and place a new [*LIMIT* order](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitOrder.cs).
 
-NOTE: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) are created to serve as a mutable order placeholder, only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
-```c#
-using (var user = new BinanceApiUser("api-key", "api-secret"))
+NOTE: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
+```C#
+using (var user = new BinanceApiUser("API-Key", "API-Secret"))
 {
     var order = await api.PlaceAsync(new LimitOrder(user)
     {
         Symbol = Symbol.BTC_USDT,
         Side = OrderSide.Buy,
-        Quantity = 1,
-        Price = 1000
+        Quantity = 0.1m,
+        Price = 10000
     });
 }
 ```
@@ -23,15 +23,15 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 #### Market Order
 Create and place a new [*MARKET* order](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/MarketOrder.cs). You do not set a price for Market orders.
 
-NOTE: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) are created to serve as a mutable order placeholder, only after that client order is placed does an immutable [`Order`](src/Binance/Account/Orders/Order.cs) exist.
-```c#
-using (var user = new BinanceApiUser("api-key", "api-secret"))
+NOTE: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after that client order is placed does an immutable [`Order`](src/Binance/Account/Orders/Order.cs) exist.
+```C#
+using (var user = new BinanceApiUser("API-Key", "API-Secret"))
 {
     var order = await api.PlaceAsync(new MarketOrder(user)
     {
         Symbol = Symbol.BTC_USDT,
         Side = OrderSide.Sell,
-        Quantity = 1
+        Quantity = 0.1m
     });
 }
 ```
@@ -48,7 +48,7 @@ using (var user = new BinanceApiUser("api-key", "api-secret"))
         {
             Symbol = Symbol.BTC_USDT,
             Side = OrderSide.Sell,
-            Quantity = 1
+            Quantity = 0.1m
         });
     }
     catch (BinanceApiException) { }
@@ -60,55 +60,55 @@ Sample console application [example LIMIT order](https://github.com/sonvister/Bi
 Get an order to determine current status. [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) lookup requires an order instance or the combination of a symbol and the order ID or original client order ID. If an order instance is provided, it will be updated in place in addition to being returned.
 ```c#
 var order = await api.GetAsync(order); // use to update status in place.
-// or...
+    // or...
 var order = await api.GetOrderAsync(user, Symbol.BTC_USDT, orderId);
-// or...
+    // or...
 var order = await api.GetOrderAsync(user, Symbol.BTC_USDT, clientOrderId);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrCancelOrder.cs).
 
 #### Cancel an Order
 Cancel an order. [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) lookup requires an order instance or the combination of a symbol and the order ID or original client order ID.
-```c#
+```C#
 await api.CancelAsync(order);
-// or...
+    // or...
 await api.CancelOrderAsync(user, Symbol.BTC_USDT, orderId);
-// or...
+    // or...
 await api.CancelOrderAsync(user, Symbol.BTC_USDT, clientOrderId);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrCancelOrder.cs).
 
 #### Open Orders
 Get all open [`orders`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) for a symbol with optional limit [1-500].
-```c#
+```C#
 var orders = await api.GetOpenOrdersAsync(user, Symbol.BTC_USDT);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrders.cs).
 
 #### Orders
 Get all [`orders`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs); active, canceled, or filled with optional limit [1-500].
-```c#
+```C#
 var orders = await api.GetOrdersAsync(user, Symbol.BTC_USDT);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrders.cs).
 
 #### Account Information
 Get current [account information](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/AccountInfo.cs).
-```c#
+```C#
 var account = await api.GetAccountInfoAsync(user);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetAccountInfo.cs).
 
 #### Account Trades
 Get [trades](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/AccountTrade.cs) for a specific account and symbol with optional limit [1-500].
-```c#
-var account = await api.GetTradesAsync(user, Symbol.BTC_USDT);
+```C#
+var account = await api.GetAccountTradesAsync(user, Symbol.BTC_USDT);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetTrades.cs).
 
 #### Withdraw
 Submit a [withdraw request](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/WithdrawRequest.cs) ...*optionally donate to me* :)
-```c#
+```C#
 await api.WithdrawAsync(new WithdrawRequest(user)
 {
     Asset = Asset.BTC,
@@ -120,14 +120,14 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 #### Deposit History
 Get [deposit](src/Binance/Account/Deposit.cs) history.
-```c#
+```C#
 var deposits = await api.GetDepositsAsync(user);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetDeposits.cs).
 
 #### Withdrawal History
 Get [withdrawal](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Withdrawal.cs) history.
-```c#
+```C#
 var withdrawals = await api.GetWithdrawalsAsync(user);
 ```
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetWithdrawals.cs).
@@ -135,18 +135,18 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 #### User Stream Control
 ##### Start User Stream
 Start a new user data stream.
-```c#
+```C#
 var listenKey = await api.UserStreamStartAsync(user);
 ```
 
 ##### Keepalive User Stream
 Ping a user data stream to prevent a timeout.
-```c#
+```C#
 await api.UserStreamKeepAliveAsync(user, listenKey);
 ```
 
 ##### Close User Stream
 Close a user data stream.
-```c#
+```C#
 await api.UserStreamCloseAsync(user, listenKey);
 ```
