@@ -3,19 +3,29 @@ This code demonstrates how to handle exceptions from the [`IBinanceApi`](https:/
 
 NOTE: Handling exceptions with this level of precision is only applicable to processes that an application may retry should the first attempt fail (*e.g. order placement or withdraw requests*).
 
-```c#
+```C#
 try
 {
-    using (var api = serviceProvider.GetService<IBinanceApi>())
-    using (var user = new BinanceApiUser("api-key", "api-secret"))
+    var api = new BinanceApi();
+
+    using (var user = new BinanceApiUser("API-Key", "API-Secret"))
     {
         var order = await api.PlaceAsync(user, new MarketOrder()
         {
             Symbol = Symbol.BTC_USDT,
             Side = OrderSide.Sell,
-            Quantity = 1
+            Quantity = 0.1m
         });
     }
+}
+catch (OperationCanceledException) // and TaskCanceledException
+{
+	if (!token.IsCancellationRequested) // or token is not provided.
+    {
+        // HttpClient timeout (handle same as HTTP 504 response below).
+    }
+
+    // Otherwise, canceled by user (ignore).
 }
 catch (BinanceUnknownStatusException) // ...is BinanceHttpException (w/ status code 504)
 {
@@ -35,7 +45,7 @@ catch (BinanceHttpException e) // ...is BinanceApiException
     }
     else
     {
-        // Other HTTP return codes... 
+        // Other HTTP return codes...
     }
 }
 catch (BinanceApiException)
