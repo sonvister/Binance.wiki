@@ -20,7 +20,7 @@ try
 }
 catch (OperationCanceledException) // and TaskCanceledException
 {
-	if (!token.IsCancellationRequested) // or token is not provided.
+    if (!token.IsCancellationRequested) // or token is not provided.
     {
         // HttpClient timeout (handle same as HTTP 504 response below).
     }
