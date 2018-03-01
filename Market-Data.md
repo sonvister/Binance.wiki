@@ -1,10 +1,10 @@
 ### Market Data
-For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCache()` and `Asset.UpdateCache()` with latest symbols from `IBinanceApi.GetSymbolsAsync()`.
+For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCache()`.
 
 NOTE: Binance adds new traiding pairs regularly, it is not a goal of this project to create a new release just to update the static assets and symbols.
 
 #### Order Book
-Get the [order book](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/OrderBook.cs) (depth of market) for a symbol with optional limit [5, 10, 20, 50, 100, 200, 500] (default: 100).
+Get the [order book](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/OrderBook.cs) (depth of market) for a symbol with optional limit [5, 10, 20, 50, 100, 500, 1000] (default: 100).
 ```c#
 var book = await api.GetOrderBookAsync(Symbol.BTC_USDT);
 ```
@@ -22,7 +22,7 @@ Get older trades from a trade ID (inclusive) for a symbol with optional limit [1
 
 NOTE: The associated API endpoint has a 'MARKET_DATA' security level and requires sending a valid API key.
 ```c#
-using (var user = new BinanceApiUser("<api key>"))
+using (var user = new BinanceApiUser("<API-Key>"))
 {
     var trades = await api.GetTradesFromAsync(user, Symbol.BTC_USDT, trade.Id);
 }
