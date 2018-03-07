@@ -1,24 +1,24 @@
 The purpose of this document is to describe the core separation of JSON **producers** and **consumers** and how they form the layered architecture of this library as well as to explain the *is-a* and *has-a* relationships of the interfaces and implementations of this library.
 
-This is not intended to be a 'how-to' guide. Currently, the sample applications still offer the best demonstrations and example use of this library. For those looking for the simplest application-level development, consider using the *new* web socket client managers or the composite `IBinanceWebSocketClientManager`.
+This is not intended to be a 'how-to' guide. Currently, the sample applications still offer the best demonstrations and example use of this library. For those looking for the simplest application-level development, consider using the web socket clients and caches or the composite `IBinanceWebSocketClientManager`.
 
 ## Architecture Diagram (*partial*)
 
 <img src="https://github.com/sonvister/Binance/blob/master/images/architecture.png?raw=true" width="800px" />
 
-## `IJsonProvider`
-This fundamental interface defines a **JSON message provider**. This can be anything that produces JSON messages (*in Binance format or otherwise*) such as a Web Socket, HTTP client, or database API (*for back-testing/simulation*).
+## `IJsonProducer`
+This fundamental interface defines a **JSON message producer**. This can be anything that produces JSON messages (*in Binance format or otherwise*) such as a Web Socket, HTTP client, or database API (*for back-testing/simulation*).
 
 ```C#
-public interface IJsonProvider
+public interface IJsonProducer
 {
     event EventHandler<JsonMessageEventArgs> Message;
 }
 ```
-*NOTE*: Application-level development will typically not use this 'low-level' event for anything other than logging or troubleshooting. Also, since some JSON data can contain sensitive information, this is no longer logged automatically as of this release (*but, can still be logged at the application-level using this event*).
+*NOTE*: Application-level development will typically not use this 'low-level' event for anything other than logging or troubleshooting. Also, since some JSON data can contain sensitive information, it is no longer logged automatically (*but, can still be logged at the application-level using this event*).
 
 ### `JsonMessageEventArgs`
-The JSON message event arguments include the message data as a JSON object or array and the message `Subject`, which defines the context of the message. For instance, the `IBinanceHttpClient` and `IWebSocketClient` implementations use their respective `URI.AbsolutePath` as the message subject, while `IJsonStream` implementations use the stream name.
+The JSON message event arguments include the message data as a JSON object or array and the message `Subject`, which defines the context of the message. For instance, the `IBinanceHttpClient` and `IWebSocketClient` implementations use their respective `URI.AbsoluteUri` as the message subject, while `IJsonStream` implementations use the stream name.
 
 ```C#
 public sealed class JsonMessageEventArgs
@@ -32,42 +32,34 @@ public sealed class JsonMessageEventArgs
 *NOTE*: When using combined streams, the `IWebSocketClient` message is the `raw` JSON before being separated into stream name and data.
 
 ### `IBinanceHttpClient`
-This is the `IJsonProvider` interface to the [Binance REST API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md) using a single `HttpClient` that returns 'raw' JSON. The specific methods are implemented as extensions in `BinanceHttpClientExtensions`. New capabilities can be added as extensions of `IBinanceHttpClient` in a similar fashion (*at the application level*) utilizing the shared, singleton, `BinanceHttpClient`.
+This is the `IJsonProducer` interface to the [Binance REST API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md) using a single `HttpClient` that returns 'raw' JSON. The specific methods are implemented as extensions in `BinanceHttpClientExtensions`. New capabilities can be added as extensions of `IBinanceHttpClient` in a similar fashion (*at the application level*) utilizing the shared, singleton, `BinanceHttpClient`.
 
 #### Deserialization
 The top-level `IBinanceAPI` interface deserializes the JSON data from `IBinanceHttpClient` into convenient domain value-objects. All of the deserializers used in `BinanceApi` are available in the `Binance.Serialization` namespace for application-level deserialization of 'raw' Binance JSON data (*for instance, if stored for back-testing/simulation*).
 
 ### `IJsonStream`
-This defines an abstract, streaming, JSON provider. New message notification is sent to subscribed observers or `Message` event handlers, where the message subject is the stream name. When subscribing to a stream, the observer is optional (*if using an event handler instead*). The `ProvidedStreams` property lists the unique stream names that are currently subscribed.
-
-Streaming is controlled by calling the `StreamAsync` method and by providing a *required* `CancellationToken` to abort the streaming operation. The stream is 'closed' when the `Task` has completed (and `IsStreaming` is `false`). There is no `Error` event because exceptions can and should be caught with try/catch (when using `async`) or with the `AggregateException` via the returned `Task`.
+This defines an abstract, streaming, JSON producer. Streaming is controlled by calling the `StreamAsync` method and by providing a *required* `CancellationToken` to abort the streaming operation. The stream is 'closed' when the `Task` has completed (and `IsStreaming` is `false`). There is no `Error` event because exceptions can and should be caught with try/catch (when using `async`) or with the `AggregateException` via the returned `Task`.
 
 *NOTE*: Users of this library are expected to be familiar with [TAP](https://docs.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/task-based-asynchronous-pattern-tap).
 
-*NOTE*: The `IJsonStream` implementations handle subscribe/unsubscribe of streams whether streaming is active or not. However (*depending on the implementation*), if changes are made while streaming, the flow of data may be interrupted (*this is the case with `BinanceWebSocketStream` since the web socket client must be aborted and another connection established with a new URI*). 
+*NOTE*: The `IJsonStream` implementations handle subscribe/unsubscribe of streams whether streaming is active or not. However (*depending on the implementation*), if changes are made while streaming, the flow of data may be interrupted (*this is the case with `BinanceWebSocketStream` since the web socket client must be aborted and another connection established with a new URI*).
 
 ```C#
-public interface IJsonStream : IJsonProvider
+public interface IJsonStream : IJsonProducer
 {
     bool IsStreaming { get; }
-
-    IEnumerable<string> ProvidedStreams { get; }
-
-    IJsonStream Subscribe(IJsonStreamObserver observer, params string[] streamNames);
-
-    IJsonStream Unsubscribe(IJsonStreamObserver observer, params string[] streamNames);
 
     Task StreamAsync(CancellationToken token);
 ```
 
-#### `IBufferedJsonProvicer`
-This `IJsonProvider` decorator buffers data from another JSON provider.
+#### `IBufferedJsonProducer`
+This `IJsonProducer` decorator buffers data from another JSON producer.
 
 ```C#
-public interface IBufferedJsonProvider<TProvider> : IJsonProvider
-    where TProvider : IJsonProvider
+public interface IBufferedJsonProducer<TProducer> : IJsonProducer
+    where TProducer : IJsonProducer
 {
-    TProvider JsonProvider { get; }
+    TProducer JsonProducer { get; }
 }
 ```
 
@@ -82,8 +74,6 @@ public interface IWebSocketClient : IJsonProvider
     event EventHandler<EventArgs> Open;
 
     event EventHandler<EventArgs> Close;
-
-    bool IsStreaming { get; }
 
     Task StreamAsync(Uri uri, CancellationToken token);
 }
@@ -103,35 +93,50 @@ public interface IBinanceWebSocketStream : IWebSocketStream
 }
 ```
 
-## `IJsonStreamObserver`
-This interface provides a means of identifying classes as observers of a `IJsonStream` as passed to the subscribe/unsubscribe methods as well as providing the ability to handle message events asynchronously. Any class can make use the `IJsonProvider.Message` event, but that event handler will receive all 'raw' JSON messages (*depending on context of the event*).
+### `IJsonPublisher`
+This defines a JSON publisher. New message notification is sent to subscribed observers or `Message` event handlers, where the message subject is the stream name. When subscribing to a stream, the subscriber is optional (*if using an event handler instead*). The `PublishedStreams` property lists the unique stream names that are currently subscribed.
+
+*NOTE*: The `IJsonStream` implementations handle subscribe/unsubscribe of streams whether streaming is active or not. However (*depending on the implementation*), if changes are made while streaming, the flow of data may be interrupted (*this is the case with `BinanceWebSocketStream` since the web socket client must be aborted and another connection established with a new URI*).
 
 ```C#
-public interface IJsonStreamObserver
+public interface IJsonPublisher : IJsonProducer
 {
-    Task HandleMessageAsync(string stream, string json, CancellationToken token = default);
+    IEnumerable<string> PublishedStreams { get; }
+
+    IJsonPublisher Subscribe(IJsonSubscriber subscriber, params string[] streamNames);
+
+    IJsonPublisher Unsubscribe(IJsonSubscriber subscriber, params string[] streamNames);
+```
+
+## `IJsonSubscriber`
+This interface provides a means of identifying classes as observers of a `IJsonStream` as passed to the subscribe/unsubscribe methods as well as providing the ability to handle message events. Any class can handle the `IJsonProducer.Message` event, but that handler will receive all 'raw' JSON messages (*depending on context of the event*).
+
+```C#
+public interface IJsonSubscriber
+{
+    IEnumerable<string> SubscribedStreams { get; }
+
+    IJsonSubscriber Unsubscribe();
+
+    void HandleMessage(string stream, string json);
 }
 ```
 
 ### `IJsonClient`
-These JSON stream **observers** have the capability of deserializing JSON into higher-level objects and providing notification via subscribed callbacks *and/or* non-specific events. Each Binance implementation is responsible for interpreting JSON from one or more of the official web socket endpoints.
+These JSON stream **subscribers** have the capability of deserializing JSON into higher-level objects and providing notification via subscribed callbacks *and/or* non-specific events. Each Binance implementation is responsible for interpreting JSON from one or more of the official web socket endpoints.
 
 ```C#
-public interface IJsonClient : IJsonStreamObserver
-{
-    IEnumerable<string> ObservedStreams { get; }
-
-    IJsonClient Unsubscribe();
-}
+public interface IJsonClient : IJsonSubscriber
+{ }
 ```
 
-*NOTE*: As JSON observers, the clients, can be used to process JSON from any compatible `IJsonProvider` implementation.
+*NOTE*: As JSON subscribers, the clients, can be used to process JSON from any compatible `IJsonProducer` implementation.
 
 #### `IAggregateTradeClient`
 Processes JSON data from [Aggregate Trade](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#aggregate-trade-streams) streams. When subscribing or unsubscribing, the callback is optional (*extension methods are available*).
 
 ```C#
-public interface IAggregateTradeClient : IBinanceJsonClient
+public interface IAggregateTradeClient : IJsonClient
 {
     event EventHandler<AggregateTradeEventArgs> AggregateTrade;
 
@@ -145,7 +150,7 @@ public interface IAggregateTradeClient : IBinanceJsonClient
 Processes JSON data from [Trade](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#trade-streams) streams. When subscribing or unsubscribing, the callback is optional (*extension methods are available*).
 
 ```C#
-public interface ITradeClient : IBinanceJsonClient
+public interface ITradeClient : IJsonClient
 {
     event EventHandler<TradeEventArgs> Trade;
 
@@ -159,7 +164,7 @@ public interface ITradeClient : IBinanceJsonClient
 Processes JSON data from [Candlestick](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#klinecandlestick-streams) streams. When subscribing or unsubscribing, the callback is optional (*extension methods are available*).
 
 ```C#
-public interface ICandlestickClient : IBinanceJsonClient
+public interface ICandlestickClient : IJsonClient
 {
     event EventHandler<CandlestickEventArgs> Candlestick;
 
@@ -173,7 +178,7 @@ public interface ICandlestickClient : IBinanceJsonClient
 Processes JSON data from [Symbol Ticker](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#individual-symbol-ticker-streams) streams and [All Market Tickers](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#all-market-tickers-stream) stream. When subscribing or unsubscribing, the callback is optional (*extension methods are available*).
 
 ```C#
-public interface ISymbolStatisticsClient : IBinanceJsonClient
+public interface ISymbolStatisticsClient : IJsonClient
 {
     event EventHandler<SymbolStatisticsEventArgs> StatisticsUpdate;
 
@@ -187,7 +192,7 @@ public interface ISymbolStatisticsClient : IBinanceJsonClient
 Processes JSON data from [Partial Book](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#partial-book-depth-streams) streams and [Diff. Depth](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#diff-depth-stream) streams. The partial depth stream is used if a limit is specified. Currently, the only valid values for the partial book depth stream are: 5, 10, or 20. When subscribing or unsubscribing, the callback is optional (*extension methods are available*).
 
 ```C#
-public interface IDepthClient : IBinanceJsonClient
+public interface IDepthClient : IJsonClient
 {
     event EventHandler<DepthUpdateEventArgs> DepthUpdate;
 
@@ -201,7 +206,7 @@ public interface IDepthClient : IBinanceJsonClient
 Processes JSON data from [User Data](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#web-socket-payloads) streams. When subscribing or unsubscribing, the callback is optional (*extension methods are available*).
 
 ```C#
-public interface IUserDataClient : IBinanceJsonClient
+public interface IUserDataClient : IJsonClient
 {
     event EventHandler<AccountUpdateEventArgs> AccountUpdate;
 
@@ -226,10 +231,9 @@ These classes add an in-memory, thread-safe, cache extending the `IJsonClient` i
 *NOTE*: These classes **do not include a JSON stream or stream controller**.
 
 ```C#
-public interface IJsonClientCache<TClient, TEventArgs>
-    : IJsonClient
-        where TClient : IJsonClient
-        where TEventArgs : CacheEventArgs
+public interface IJsonClientCache<TClient, TEventArgs> : IJsonClient
+    where TClient : IJsonClient
+    where TEventArgs : CacheEventArgs
 {
     event EventHandler<TEventArgs> Update;
 
@@ -332,22 +336,27 @@ public interface ITradeCache
 }
 ```
 
-## `IJsonStreamClient`
+## `IJsonPublisherClient`
 This is the first interface to combine the behavior of a JSON **producer *and* consumer**. However, as with `IJsonClient`, these classes **do not provide a stream controller**; an external controller is required to call `Stream.StreamAsync()` and manage the returned `Task`. The `TaskController` and `RetryTaskController` utility classes are available for this purpose, but are not required.
 
 ```C#
-public interface IJsonStreamClient<out TStream> : IJsonClient
-    where TStream : IJsonStream
+public interface IJsonPublisherClient<out TPublisher> : IJsonClient
+    where TPublisher : IJsonPublisher
 {
-    TStream Stream { get; }
+    TPublisher Publisher { get; }
 }
 ```
 
-### `IBinanceWebSocketClient`
-This interface extends `IJsonStreamClient` and uses a web socket stream to provide JSON data. Implementations are responsible for translating application-level arguments into a Binance stream name and coordinating the subscribing of that stream name between the JSON stream (*producer*) and client (*consumer*).
+**TODO**: `IJsonStreamPublisher`
+**TODO**: `IAutoWebSocketStreamPublisher`
+
+### `IWebSocketPublisherClient`
+This interface extends `IJsonPublisherClient` and uses a web socket stream to provide JSON data. Implementations are responsible for translating application-level arguments into a Binance stream name and coordinating the subscribing of that stream name between the JSON stream (*producer*) and client (*consumer*).
+
+The specific implementations are used like their JSON client counterparts, but include automatic stream/controller/task management. A watchdog timer is added to abort streaming if data has not been received for a configurable time interval (*default 1 hour*). If a timeout occurs and streaming is aborted, streaming will be restarted by the `IRetryTaskController` after a configurable delay. Internal exceptions are accessible from the `Error` event.
 
 ```C#
-public interface IBinanceWebSocketClient : IJsonStreamClient<IBinanceWebSocketStream>
+public interface IWebSocketPublisherClient : IJsonPublisherClient<IAutoJsonStreamPublisher<IWebSocketStream>>, IError
 { }
 ```
 
@@ -405,111 +414,8 @@ public interface IUserDataWebSocketClient
 { }
 ```
 
-## `IControllerManager`
-An `IDisposable` facade for automatic management of a JSON stream controller. The specific implementations are used like their JSON client counterparts, but include automatic stream/controller/task management. A watchdog timer is added to abort streaming if data has not been received for a configurable time interval (*default 1 hour*). If a timeout occurs and streaming is aborted, streaming will be restarted by the `IRetryTaskController` after a configurable delay. Internal exceptions are accessible from the `ITaskController.Error` event.
-
-*NOTE*: Cache implementations can be used with managers by setting the manager as the cache `Client` (*except with `IUserDataWebSocketClientManager` and `IAccountInfoCache`*).
-
-```C#
-public interface IControllerManager<out TStream> : IDisposable
-    where TStream : IJsonStream
-{
-    IJsonStreamController<TStream> Controller { get; }
-
-    IWatchdogTimer Watchdog { get; }
-}
-```
-
-```C#
-public interface IJsonStreamController<out TStream> : IRetryTaskController
-    where TStream : IJsonStream
-{
-    TStream Stream { get; }
-}
-```
-
-### `IAggregateTradeWebSocketClientManager`
-An `IAggregateTradeClient` and `IControllerManager` that uses a `IBinanceWebSocketStream`.
-
-```C#
-public interface IAggregateTradeWebSocketClientManager
-    : IAggregateTradeClientManager<IWebSocketStream>
-{ }
-```
-
-```C#
-public interface IAggregateTradeClientManager<out TStream>
-    : IAggregateTradeClient, IControllerManager<TStream>
-        where TStream : IJsonStream
-{ }
-```
-
-### `ITradeWebSocketClientManager`
-An `ITradeClient` and `IControllerManager` that uses a `IBinanceWebSocketStream`.
-
-```C#
-public interface ITradeWebSocketClientManager
-    : ITradeClientManager<IWebSocketStream>
-{ }
-```
-
-```C#
-public interface ITradeClientManager<out TStream>
-    : ITradeClient, IControllerManager<TStream>
-        where TStream : IJsonStream
-{ }
-```
-
-### `ICandlestickWebSocketClientManager`
-An `ICandlestickWebSocketClient` and `IControllerManager` that uses a `IBinanceWebSocketStream`.
-
-```C#
-public interface ICandlestickWebSocketClientManager
-    : ICandlestickClientManager<IWebSocketStream>
-{ }
-```
-
-```C#
-public interface ICandlestickClientManager<out TStream>
-    : ICandlestickClient, IControllerManager<TStream>
-        where TStream : IJsonStream
-{ }
-```
-
-### `ISymbolStatisticsWebSocketClientManager`
-An `ISymbolStatisticsWebSocketClient` and `IControllerManager` that uses a `IBinanceWebSocketStream`.
-
-```C#
-public interface ISymbolStatisticsWebSocketClientManager
-    : ISymbolStatisticsClientManager<IWebSocketStream>
-{ }
-```
-
-```C#
-public interface ISymbolStatisticsClientManager<out TStream>
-    : ISymbolStatisticsClient, IControllerManager<TStream>
-        where TStream : IJsonStream
-{ }
-```
-
-### `IDepthWebSocketClientManager`
-An `IDepthClient` and `IControllerManager` that uses a `IBinanceWebSocketStream`.
-
-```C#
-public interface IDepthWebSocketClientManager
-    : IDepthClientManager<IWebSocketStream>
-{ }
-```
-
-```C#
-public interface IDepthClientManager<out TStream>
-    : IDepthClient, IControllerManager<TStream>
-        where TStream : IJsonStream
-{ }
-```
-
 ### `IUserDataWebSocketManager`
-A `IControllerManager` that uses a `IBinanceWebSocketStream`. Unlike the other managers, this interface does not extend `IUserDataClient` (*future implementations might*). The implementation also encapsulates user listen key management with an `IUserDataWebSocketStreamControl`.
+A manager that uses a `IBinanceWebSocketStream`. This interface does not extend `IUserDataClient` (*future implementations might*). The implementation also encapsulates user listen key management with an `IUserDataWebSocketStreamControl`.
 
 ```C#
 public interface IUserDataWebSocketManager : IControllerManager<IWebSocketStream>
