@@ -285,7 +285,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#deposit-address-user_data)
 
 #### User Stream Control
-These methods are utilized by the`IUserDataWebSocketManager` service.
+These methods are utilized by the `IUserDataWebSocketManager` service.
 
 ##### Start User Stream
 Start a new user data stream.
