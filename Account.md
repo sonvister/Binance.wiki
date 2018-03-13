@@ -6,33 +6,27 @@ To use the following features of the API you must have a Binance account and cre
 Create and place a new [Limit](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitOrder.cs) or [Limit-Maker](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitMakerOrder.cs) order.
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new LimitOrder(user)
 {
-    var order = await api.PlaceAsync(new LimitOrder(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Buy,
-        Quantity = 0.1m,
-        Price = 10000
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Buy,
+    Quantity = 0.1m,
+    Price = 10000
+});
 ```
 Limit-Maker are Limit orders that will be rejected if they would immediately match and trade as a taker.
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new LimitMakerOrder(user)
 {
-    var order = await api.PlaceAsync(new LimitMakerOrder(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Buy,
-        Quantity = 0.1m,
-        Price = 10000
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Buy,
+    Quantity = 0.1m,
+    Price = 10000
+});
 ```
 
-*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) is not shown in this example.
+*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
 
 *NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
 
@@ -44,34 +38,28 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 Create and place a new [Stop-Loss-Limit](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/StopLossLimitOrder.cs) or [Take-Profit-Limit](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/TakeProfitLimitOrder.cs) order. Stop-Loss-Limit and Take-Profit-Limit will execute a Limit order when the `StopPrice` is reached.
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new StopLossLimit(user)
 {
-    var order = await api.PlaceAsync(new StopLossLimit(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Sell,
-        Quantity = 0.1m,
-        Price = 9000,
-        StopPrice = 10000
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Sell,
+    Quantity = 0.1m,
+    Price = 9000,
+    StopPrice = 10000
+});
 ```
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new TakeProfitLimit(user)
 {
-    var order = await api.PlaceAsync(new TakeProfitLimit(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Sell,
-        Quantity = 0.1m,
-        Price = 11000,
-        StopPrice = 10000
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Sell,
+    Quantity = 0.1m,
+    Price = 11000,
+    StopPrice = 10000
+});
 ```
 
-*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) is not shown in this example.
+*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
 
 *NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
 
@@ -83,18 +71,15 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 Create and place a new [Market](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/MarketOrder.cs) order. You do not set a price for Market orders, you *take* what is on the order book.
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new MarketOrder(user)
 {
-    var order = await api.PlaceAsync(new MarketOrder(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Sell,
-        Quantity = 0.1m
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Sell,
+    Quantity = 0.1m
+});
 ```
 
-*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) is not shown in this example.
+*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
 
 *NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
 
@@ -106,32 +91,26 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 Create and place a new [Stop-Loss](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/StopLossOrder.cs) or [Take-Profit](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/TakeProfitOrder.cs) order. Stop-Loss and Take-Profit will execute a Market order when the `StopPrice` is reached.
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new StopLoss(user)
 {
-    var order = await api.PlaceAsync(new StopLoss(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Sell,
-        Quantity = 0.1m,
-        StopPrice = 10000
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Sell,
+    Quantity = 0.1m,
+    StopPrice = 10000
+});
 ```
 
 ```C#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+var order = await api.PlaceAsync(new TakeProfit(user)
 {
-    var order = await api.PlaceAsync(new TakeProfit(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Sell,
-        Quantity = 0.1m,
-        StopPrice = 10000
-    });
-}
+    Symbol = Symbol.BTC_USDT,
+    Side = OrderSide.Sell,
+    Quantity = 0.1m,
+    StopPrice = 10000
+});
 ```
 
-*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) is not shown in this example.
+*NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
 
 *NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
 
@@ -142,20 +121,20 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 #### Test Order
 Create and *TEST* place a new order. An exception will be thrown if the order placement test fails.
 ```c#
-using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+try
 {
-    try
+    await api.TestPlaceAsync(new MarketOrder(user)
     {
-        await api.TestPlaceAsync(new MarketOrder(user)
-        {
-            Symbol = Symbol.BTC_USDT,
-            Side = OrderSide.Sell,
-            Quantity = 0.1m
-        });
-    }
-    catch (BinanceApiException) { }
+        Symbol = Symbol.BTC_USDT,
+        Side = OrderSide.Sell,
+        Quantity = 0.1m
+    });
 }
+catch (BinanceApiException) { }
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application example [TEST Limit](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceLimitOrder.cs) order, example [TEST Market](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceMarketOrder.cs) order.
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#test-new-order-trade)
@@ -169,6 +148,9 @@ var order = await api.GetOrderAsync(user, Symbol.BTC_USDT, orderId);
     // or...
 var order = await api.GetOrderAsync(user, Symbol.BTC_USDT, clientOrderId);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrCancelOrder.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#query-order-user_data)
@@ -182,6 +164,9 @@ await api.CancelOrderAsync(user, Symbol.BTC_USDT, orderId);
     // or...
 await api.CancelOrderAsync(user, Symbol.BTC_USDT, clientOrderId);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrCancelOrder.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#cancel-order-trade)
@@ -191,6 +176,9 @@ Get all open [`orders`](https://github.com/sonvister/Binance/blob/master/src/Bin
 ```C#
 var orders = await api.GetOpenOrdersAsync(user, Symbol.BTC_USDT);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrders.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#current-open-orders-user_data)
@@ -203,6 +191,8 @@ var cancelOrderIds = await api.CancelAllOrdersAsync(user, Symbol.BTC_USDT);
 var cancelOrderIds = await api.CancelAllOrdersAsync(user);
 ```
 
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/CancelAllOrders.cs).
 
 #### Orders
@@ -210,6 +200,9 @@ Get all [`orders`](https://github.com/sonvister/Binance/blob/master/src/Binance/
 ```C#
 var orders = await api.GetOrdersAsync(user, Symbol.BTC_USDT);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetOrders.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#all-orders-user_data)
@@ -219,6 +212,9 @@ Get current [account information](https://github.com/sonvister/Binance/blob/mast
 ```C#
 var account = await api.GetAccountInfoAsync(user);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetAccountInfo.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#account-information-user_data)
@@ -228,6 +224,9 @@ Get [account trades](https://github.com/sonvister/Binance/blob/master/src/Binanc
 ```C#
 var account = await api.GetAccountTradesAsync(user, Symbol.BTC_USDT);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetAccountTrades.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#account-trade-list-user_data)
@@ -240,6 +239,9 @@ Extension that uses get account trades to lookup account trades associated with 
 ```C#
 var account = await api.GetAccountTradesAsync(user, order);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetAccountTrades.cs).
 
 #### Withdraw
@@ -253,6 +255,9 @@ await api.WithdrawAsync(new WithdrawRequest(user)
     Name = "Donate"
 });
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/Withdraw.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#withdraw)
@@ -262,6 +267,9 @@ Get [deposit](src/Binance/Account/Deposit.cs) history.
 ```C#
 var deposits = await api.GetDepositsAsync(user);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetDeposits.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#deposit-history-user_data)
@@ -271,6 +279,9 @@ Get [withdrawal](https://github.com/sonvister/Binance/blob/master/src/Binance/Ac
 ```C#
 var withdrawals = await api.GetWithdrawalsAsync(user);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetWithdrawals.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#withdraw-history-user_data)
@@ -280,6 +291,9 @@ Get deposit address for an asset.
 ```C#
 var address = await api.GetDepositAddressAsync(user, Asset.BTC);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetDepositAddress.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#deposit-address-user_data)
@@ -295,6 +309,8 @@ var listenKey = await api.UserStreamStartAsync(user);
 var listenKey = await api.UserStreamStartAsync("API-Key");
 ```
 
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#start-user-data-stream-user_stream)
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#create-a-listenkey)
 
@@ -306,6 +322,8 @@ await api.UserStreamKeepAliveAsync(user, listenKey);
 await api.UserStreamKeepAliveAsync("API-Key", listenKey);
 ```
 
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#keepalive-user-data-stream-user_stream)
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#pingkeep-alive-a-listenkey)
 
@@ -316,6 +334,8 @@ await api.UserStreamCloseAsync(user, listenKey);
     // or ...
 await api.UserStreamCloseAsync("API-Key", listenKey);
 ```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#close-user-data-stream-user_stream)
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#close-a-listenkey)
