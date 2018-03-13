@@ -1,5 +1,5 @@
 ### Market Data
-For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCache()`.
+For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCacheAsync(api)`.
 
 NOTE: Binance adds new traiding pairs regularly, it is not a goal of this project to create a new release just to update the static assets and symbols.
 
