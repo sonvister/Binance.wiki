@@ -6,17 +6,12 @@ NOTE: Handling exceptions with this level of precision is only applicable to pro
 ```C#
 try
 {
-    var api = new BinanceApi();
-
-    using (var user = new BinanceApiUser("API-Key", "API-Secret"))
+    var order = await api.PlaceAsync(user, new MarketOrder()
     {
-        var order = await api.PlaceAsync(user, new MarketOrder()
-        {
-            Symbol = Symbol.BTC_USDT,
-            Side = OrderSide.Sell,
-            Quantity = 0.1m
-        });
-    }
+        Symbol = Symbol.BTC_USDT,
+        Side = OrderSide.Sell,
+        Quantity = 0.1m
+    });
 }
 catch (OperationCanceledException) // and TaskCanceledException
 {
