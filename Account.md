@@ -187,7 +187,7 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 Extension that combines get all open orders for a symbol or all symbols with cancel.
 ```C#
 var cancelOrderIds = await api.CancelAllOrdersAsync(user, Symbol.BTC_USDT);
-    // or ...
+    // or...
 var cancelOrderIds = await api.CancelAllOrdersAsync(user);
 ```
 
@@ -305,7 +305,7 @@ These methods are utilized by the `IUserDataWebSocketManager` service.
 Start a new user data stream.
 ```C#
 var listenKey = await api.UserStreamStartAsync(user);
-    // or ...
+    // or...
 var listenKey = await api.UserStreamStartAsync("API-Key");
 ```
 
@@ -318,7 +318,7 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 Ping a user data stream to prevent a timeout.
 ```C#
 await api.UserStreamKeepAliveAsync(user, listenKey);
-    // or ...
+    // or...
 await api.UserStreamKeepAliveAsync("API-Key", listenKey);
 ```
 
@@ -331,7 +331,7 @@ Reference: [Binance Official API](https://github.com/binance-exchange/binance-of
 Close a user data stream.
 ```C#
 await api.UserStreamCloseAsync(user, listenKey);
-    // or ...
+    // or...
 await api.UserStreamCloseAsync("API-Key", listenKey);
 ```
 
