@@ -311,7 +311,7 @@ var listenKey = await api.UserStreamStartAsync("API-Key");
 
 *NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
 
-Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#start-user-data-stream-user_stream)
+Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#start-user-data-stream-user_stream)\
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#create-a-listenkey)
 
 ##### Keepalive User Stream
@@ -324,7 +324,7 @@ await api.UserStreamKeepAliveAsync("API-Key", listenKey);
 
 *NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
 
-Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#keepalive-user-data-stream-user_stream)
+Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#keepalive-user-data-stream-user_stream)\
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#pingkeep-alive-a-listenkey)
 
 ##### Close User Stream
@@ -337,5 +337,5 @@ await api.UserStreamCloseAsync("API-Key", listenKey);
 
 *NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
 
-Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#close-user-data-stream-user_stream)
+Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#close-user-data-stream-user_stream)\
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/user-data-stream.md#close-a-listenkey)
