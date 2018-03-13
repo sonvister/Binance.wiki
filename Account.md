@@ -298,6 +298,18 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#deposit-address-user_data)
 
+#### Account Status
+Get account status.
+```C#
+var status = await api.GetAccountStatusAsync(user);
+```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
+Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/GetStatus.cs).
+
+Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/wapi-api.md#account-status-user_data)
+
 #### User Stream Control
 These methods are utilized by the `IUserDataWebSocketManager` service.
 
