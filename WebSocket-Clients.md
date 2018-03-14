@@ -1,91 +1,360 @@
-### WebSocket Clients
-This library provides a complete implementation of the [Binance WebSocket API](https://www.binance.com/restapipub.html) in the following interfaces:
+This library provides a complete implementation of the [Binance WebSocket API](https://www.binance.com/restapipub.html).
 
-*NOTE*: Examples have been removed, but will be replaced soon...
+## Web Socket Clients
+### General Information
+#### Dependency Injection
 
-#### Depth Endpoint
-Get real-time depth update events using [`IDepthWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/IDepthWebSocketClient.cs).
-
+The web socket clients can be instantiated using the dependency injection `ServiceProvider`.
 ```C#
-// TODO
+var client = serviceProvider.GetService<IAggregateTradeWebSocketClient>();
+```
+For simplicity, the following examples use the default constructors to instantiate services.
+
+#### Automatic Streaming
+The web socket clients include automatic stream control triggered by subscriptions. Streaming begins after the first subscribe and ends after the last unsubscribe.
+
+##### Error Handling
+
+Optionally, add an `Error` event handler that receives `ErrorEventArgs` events.
+```C#
+client.Error += (s, e) => { /* ... */ };
 ```
 
+#### Combined Streams
+If multiple subscriptions are made using the same client, then that client will automatically use a single web socket to stream data from *multiple* endpoints (combined streams). To avoid using combined streams, instantiate a web socket client for each subscription.
+
+Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#general-wss-information)
+
+### Depth Streams
+Get real-time depth update events using an [`IDepthWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/Client/IDepthWebSocketClient.cs). Set a valid limit to utilize the partial depth stream.
+
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#partial-book-depth-streams) - Partial Depth Stream\
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#diff-depth-stream) - Diff. Depth Stream
+
 ```C#
-void OnDepthUpdateEvent(object sender, DepthUpdateEventArgs evt)
+// Initialize client.
+var client = new AggregateTradeWebSocketClient();
+
+// Subscribe to symbol with optional callback (begin streaming).
+client.Subscribe(symbol, evt => {
+    // Handle depth update event for symbol.
+});
+
+// ...
+
+// Unsubscribe all symbols (end streaming).
+client.Unsubscribe();
+```
+
+Optionally, add a `DepthUpdate` event handler that receives `DepthUpdateEventArgs` events for *all* subscribed symbols.
+
+```C#
+client.DepthUpdate += (s, e) => { /* ... */ };
+```
+
+#### Advanced Usage
+<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<p>
+```C#
+// Initialize client.
+var client = new DepthClient();
+
+// Initialize stream.
+var webSocket = new BinanceWebSocketStream();
+
+// Initialize controller.
+using (var controller = new RetryTaskController(webSocket.StreamAsync))
 {
+	// Optionally, add error event handler.
+    controller.Error += (s, e) => { /* ... */ };
+
+    // Subscribe to symbol with optional callback.
+    client.Subscribe(symbol, evt => {
+        // Handle depth update event for symbol.
+    });
+
+    // Set stream URI using client subscribed streams.
+    webSocket.Uri = BinanceWebSocketStream.CreateUri(client);
+    // NOTE: This must be done after client subscribe.
+
+    // Route stream messages to client.
+    webSocket.Message += (s, e) => client.HandleMessage(e.Subject, e.Json);
+
+    // Begin streaming.
+    controller.Begin();
+
     // ...
+
+	// End streaming.
+    await controller.CancelAsync();
 }
 ```
+</p>
+</details>
 
-Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+### Candlestick Streams
+Get real-time candlestick events using [`ICandlestickWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/Client/ICandlestickWebSocketClient.cs).
+
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#klinecandlestick-streams)
 
 ```C#
-// TODO
+// Initialize client.
+var client = new CandlestickWebSocketClient();
+
+// Subscribe to symbol with optional callback (begin streaming).
+client.Subscribe(symbol, CandlestickInterval.Hour, evt => {
+    // Handle candlestick event for symbol.
+});
+
+// ...
+
+// Unsubscribe all symbols (end streaming).
+client.Unsubscribe();
 ```
 
-#### Candlestick Endpoint
-Get real-time candlestick events using [`ICandlestickWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ICandlestickWebSocketClient.cs).
+Optionally, add a `Candlestick` event handler that receives `CandlestickEventArgs` events for *all* subscribed symbols.
 
 ```C#
+client.Candlestick += (s, e) => { /* ... */ };
 ```
 
+#### Advanced Usage
+<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<p>
 ```C#
-void OnCandlestickEvent(object sender, CandlestickEventArgs evt)
+// Initialize client.
+var client = new CandlestickClient();
+
+// Initialize stream.
+var webSocket = new BinanceWebSocketStream();
+
+// Initialize controller.
+using (var controller = new RetryTaskController(webSocket.StreamAsync))
 {
+	// Optionally, add error event handler.
+    controller.Error += (s, e) => { /* ... */ };
+
+    // Subscribe to symbol with optional callback.
+    client.Subscribe(symbol, CandlestickInterval.Hour, evt => {
+        // Handle candlestick event for symbol.
+    });
+
+    // Set stream URI using client subscribed streams.
+    webSocket.Uri = BinanceWebSocketStream.CreateUri(client);
+    // NOTE: This must be done after client subscribe.
+
+    // Route stream messages to client.
+    webSocket.Message += (s, e) => client.HandleMessage(e.Subject, e.Json);
+
+    // Begin streaming.
+    controller.Begin();
+
     // ...
+
+	// End streaming.
+    await controller.CancelAsync();
 }
 ```
+</p>
+</details>
 
-Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+### Aggregate Trade Streams
+Get real-time aggregate trade events using [`IAggregateTradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/Client/IAggregateTradeWebSocketClient.cs).
+
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#aggregate-trade-streams)
 
 ```C#
-// TODO
+// Initialize client.
+var client = new AggregateTradeWebSocketClient();
+
+// Subscribe to symbol with optional callback (begin streaming).
+client.Subscribe(symbol, evt => {
+    // Handle aggregate trade event for symbol.
+});
+
+// ...
+
+// Unsubscribe all symbols (end streaming).
+client.Unsubscribe();
 ```
 
-#### Trades Endpoint
-Get real-time aggregate trade events using [`ITradesWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ITradesWebSocketClient.cs).
+Optionally, add a `AggregateTrade` event handler that receives `AggregateTradeEventArgs` events for *all* subscribed symbols.
 
 ```C#
-// TODO
+client.AggregateTrade += (s, e) => { /* ... */ };
 ```
 
+#### Advanced Usage
+<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<p>
 ```C#
-void OnAggregateTradeEvent(object sender, AggregateTradeEventArgs evt)
+// Initialize client.
+var client = new AggregateTradeClient();
+
+// Initialize stream.
+var webSocket = new BinanceWebSocketStream();
+
+// Initialize controller.
+using (var controller = new RetryTaskController(webSocket.StreamAsync))
 {
+	// Optionally, add error event handler.
+    controller.Error += (s, e) => { /* ... */ };
+
+    // Subscribe to symbol with optional callback.
+    client.Subscribe(symbol, evt => {
+        // Handle aggregate trade event for symbol.
+    });
+
+    // Set stream URI using client subscribed streams.
+    webSocket.Uri = BinanceWebSocketStream.CreateUri(client);
+    // NOTE: This must be done after client subscribe.
+
+    // Route stream messages to client.
+    webSocket.Message += (s, e) => client.HandleMessage(e.Subject, e.Json);
+
+    // Begin streaming.
+    controller.Begin();
+
     // ...
+
+	// End streaming.
+    await controller.CancelAsync();
 }
 ```
+</p>
+</details>
 
-Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+### Trade Streams
+Get real-time trade events using [`ITradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/Client/ITradeWebSocketClient.cs).
+
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#trade-streams)
 
 ```C#
-// TODO
+// Initialize client.
+var client = new TradeWebSocketClient();
+
+// Subscribe to symbol with optional callback (begin streaming).
+client.Subscribe(symbol, evt => {
+    // Handle trade event for symbol.
+});
+
+// ...
+
+// Unsubscribe all symbols (end streaming).
+client.Unsubscribe();
 ```
 
-#### User Data Endpoint
-Get real-time account update events using [`IUserDataWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/IUserDataWebSocketClient.cs).
+Optionally, add a `Trade` event handler that receives `TradeEventArgs` events for *all* subscribed symbols.
 
 ```C#
-// TODO
+client.Trade += (s, e) => { /* ... */ };
 ```
 
+#### Advanced Usage
+<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<p>
 ```C#
-void OnAccountUpdateEvent(object sender, AccountUpdateEventArgs evt)
+// Initialize client.
+var client = new TradeClient();
+
+// Initialize stream.
+var webSocket = new BinanceWebSocketStream();
+
+// Initialize controller.
+using (var controller = new RetryTaskController(webSocket.StreamAsync))
 {
+	// Optionally, add error event handler.
+    controller.Error += (s, e) => { /* ... */ };
+
+    // Subscribe to symbol with optional callback.
+    client.Subscribe(symbol, evt => {
+        // Handle trade event for symbol.
+    });
+
+    // Set stream URI using client subscribed streams.
+    webSocket.Uri = BinanceWebSocketStream.CreateUri(client);
+    // NOTE: This must be done after client subscribe.
+
+    // Route stream messages to client.
+    webSocket.Message += (s, e) => client.HandleMessage(e.Subject, e.Json);
+
+    // Begin streaming.
+    controller.Begin();
+
     // ...
-}
-void OnOrderUpdateEvent(object sender, OrderUpdateEventArgs evt)
-{
-    // ...
-}
-void OnTradeUpdateEvent(object sender, TradeUpdateEventArgs evt)
-{
-    // ...
+
+	// End streaming.
+    await controller.CancelAsync();
 }
 ```
+</p>
+</details>
 
-Optionally, you can use the `IDisposable` [`TaskController`](https://github.com/sonvister/Binance/blob/master/src/Binance/Utility/TaskController.cs) to encapsulate the `Task` and `CancellationTokenSource`.
+### Symbol Statistics (Tickers) Streams
+Get real-time 24-hour statistics events using [`ISymbolStatisticsWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/Client/ISymbolStatisticsWebSocketClient.cs).
+
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#individual-symbol-ticker-streams) - Individual Symbol Streams\
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#all-market-tickers-stream) - All Symbols Stream
+
+*NOTE*: Do not specify a symbol to subscribe to the all symbols stream.
 
 ```C#
-// TODO
+// Initialize client.
+var client = new SymbolStatisticsWebSocketClient();
+
+// Subscribe to symbol with optional callback (begin streaming).
+client.Subscribe(symbol, evt => {
+    // Handle 24-hour statistics event for symbol.
+});
+
+// ...
+
+// Unsubscribe all symbols (end streaming).
+client.Unsubscribe();
 ```
+
+Optionally, add a `StatisticsUpdate` event handler that receives `SymbolStatisticsEventArgs` events for *all* subscribed symbols.
+
+```C#
+client.StatisticsUpdate += (s, e) => { /* ... */ };
+```
+
+#### Advanced Usage
+<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<p>
+```C#
+// Initialize client.
+var client = new SymbolStatisticsClient();
+
+// Initialize stream.
+var webSocket = new BinanceWebSocketStream();
+
+// Initialize controller.
+using (var controller = new RetryTaskController(webSocket.StreamAsync))
+{
+	// Optionally, add error event handler.
+    controller.Error += (s, e) => { /* ... */ };
+
+    // Subscribe to symbol with optional callback.
+    client.Subscribe(symbol, evt => {
+        // Handle 24-hour statistics event for symbol.
+    });
+
+    // Set stream URI using client subscribed streams.
+    webSocket.Uri = BinanceWebSocketStream.CreateUri(client);
+    // NOTE: This must be done after client subscribe.
+
+    // Route stream messages to client.
+    webSocket.Message += (s, e) => client.HandleMessage(e.Subject, e.Json);
+
+    // Begin streaming.
+    controller.Begin();
+
+    // ...
+
+	// End streaming.
+    await controller.CancelAsync();
+}
+```
+</p>
+</details>

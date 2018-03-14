@@ -1,4 +1,3 @@
-#### Authentication
 For REST API methods that require authentication, create a user instance ([`IBinanceApiUser`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/User/IBinanceApiUser.cs)) providing your Binance account **API-Key** and **API-Secret**. The interface is `IDisposable` due to an internal `HMAC` used for signing requests (subsequently, the API-Secret is *not stored* as a property in the [`BinanceApiUser`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/User/BinanceApiUser.cs) class privately or otherwise).
 
 *NOTE*: The `IBinanceApiUserProvider` service allows for configurable dependency injection of the `IApiRateLimiter` and `IOptions<BinanceApiOptions>` implementations.

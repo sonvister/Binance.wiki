@@ -1,4 +1,3 @@
-#### Exception Handling
 This code demonstrates how to handle exceptions from the [`IBinanceApi`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/IBinanceApi.cs) methods.
 
 NOTE: Handling exceptions with this level of precision is only applicable to processes that an application may retry should the first attempt fail (*e.g. order placement or withdraw requests*).

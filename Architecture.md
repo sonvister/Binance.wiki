@@ -2,7 +2,7 @@ The purpose of this document is to describe the core separation of JSON **produc
 
 This is not intended to be a 'how-to' guide. Currently, the sample applications still offer the best demonstrations and example use of this library. For those looking for the simplest application-level development, consider using the web socket clients and caches or the composite `IBinanceWebSocketClientManager`.
 
-## Architecture Diagram (*partial*)
+## Diagram (*partial*)
 
 <img src="https://github.com/sonvister/Binance/blob/master/images/architecture.png?raw=true" width="800px" />
 
@@ -50,6 +50,7 @@ public interface IJsonStream : IJsonProducer
     bool IsStreaming { get; }
 
     Task StreamAsync(CancellationToken token);
+}
 ```
 
 #### `IBufferedJsonProducer`

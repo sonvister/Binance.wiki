@@ -1,9 +1,8 @@
-### Market Data
 For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCacheAsync(api)`.
 
 NOTE: Binance adds new traiding pairs regularly, it is not a goal of this project to create a new release just to update the static assets and symbols.
 
-#### Order Book
+### Order Book
 Get the [order book](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/OrderBook.cs) (depth of market) for a symbol with optional limit [5, 10, 20, 50, 100, 500, 1000] (default: 100).
 ```C#
 var book = await api.GetOrderBookAsync(Symbol.BTC_USDT);
@@ -12,7 +11,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#order-book)
 
-#### Trades
+### Trades
 Get latest trades for a symbol with optional limit [1-500] (default 500).
 ```C#
 var trades = await api.GetTradesAsync(Symbol.BTC_USDT);
@@ -21,7 +20,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#recent-trades-list)
 
-#### Historical Trades
+### Historical Trades
 Get older trades from a trade ID (inclusive) for a symbol with optional limit [1-500] (default 500).
 
 NOTE: The associated API endpoint has a 'MARKET_DATA' security level and requires sending a valid API-Key (*API-Secret is not required*).
@@ -34,7 +33,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#old-trade-lookup-market_data)
 
-#### Aggregate Trades
+### Aggregate Trades
 Get latest compressed/[aggregate trades](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/AggregateTrade.cs) for a symbol with optional limit [1-500] (default 500).
 
 Trades that fill at the same time, from the same order, with the same price will have an aggregate quantity.
@@ -64,7 +63,7 @@ Sample console application [example with time range](https://github.com/sonviste
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#compressedaggregate-trades-list)
 
-#### Candlesticks (K-Lines)
+### Candlesticks (K-Lines)
 Get [candlesticks](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/Candlestick.cs) for a symbol with optional limit [1-500] (default: 500).
 ```C#
 var candles = await api.GetCandlesticksAsync(Symbol.BTC_USDT, CandlestickInterval.Hour);
@@ -80,7 +79,7 @@ Sample console application [example with time range](https://github.com/sonviste
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#klinecandlestick-data)
 
-#### 24-hour Statistics
+### 24-hour Statistics
 Get the [24-hour statistics](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/SymbolStatistics.cs) for one or all symbols.
 
 Get 24-hour statistics for a symbol.
@@ -97,7 +96,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#24hr-ticker-price-change-statistics)
 
-#### Prices
+### Prices
 Get current [price](src/Binance/Market/SymbolPrice.cs) for one or all symbols.
 
 Get lastest price for a symbol.
@@ -114,7 +113,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#symbol-price-ticker)
 
-#### Order Book Tops
+### Order Book Tops
 Get best, [top price and quantity](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/OrderBookTop.cs) on the order book for one or all symbols.
 
 Get order book top for a symbol.
@@ -130,7 +129,7 @@ Sample console application [example](https://github.com/sonvister/Binance/blob/m
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#symbol-order-book-ticker)
 
-#### Symbols
+### Symbols
 Get a list of all *current* symbols.
 ```C#
 var symbols = await api.GetSymbolsAsync();
