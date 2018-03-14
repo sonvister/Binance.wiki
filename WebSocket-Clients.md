@@ -52,7 +52,7 @@ client.DepthUpdate += (s, e) => { /* ... */ };
 ```
 
 #### Advanced Usage
-<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
 ```C#
@@ -120,7 +120,7 @@ client.Candlestick += (s, e) => { /* ... */ };
 ```
 
 #### Advanced Usage
-<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
 ```C#
@@ -188,7 +188,7 @@ client.AggregateTrade += (s, e) => { /* ... */ };
 ```
 
 #### Advanced Usage
-<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
 ```C#
@@ -256,7 +256,7 @@ client.Trade += (s, e) => { /* ... */ };
 ```
 
 #### Advanced Usage
-<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
 ```C#
@@ -327,7 +327,7 @@ client.StatisticsUpdate += (s, e) => { /* ... */ };
 ```
 
 #### Advanced Usage
-<details><summary>View an example of instantiating the internal components of the web socket client and using a `RetryTaskController`.</summary>
+<details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
 ```C#
