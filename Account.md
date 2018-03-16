@@ -14,7 +14,7 @@ Reference: [Official Binance API](https://github.com/binance-exchange/binance-of
 
 #### Formatting Data
 
-To modify the quantity or price in order to pass validation (*and Binance filters*) there are 3 extension methods on `InclusiveRange` (e.g. `symbol.Quantity`, `symbol.Price`): [`GetUpperValidValue`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs), [`GetValidValue`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs), and [`GetLowerValidValue`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs). The comments provide additional details on how each method works.
+To modify the quantity or price in order to pass validation (*and Binance filters*) there are 3 extension methods on `InclusiveRange` (e.g. `symbol.Quantity`, `symbol.Price`): [`GetUpperValidValue()`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs), [`GetValidValue()`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs), and [`GetLowerValidValue()`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs). The comments provide additional details on how each method works.
 
 #### Test Placement
 Create and *TEST* place a new order. An exception will be thrown if the order placement test fails.
