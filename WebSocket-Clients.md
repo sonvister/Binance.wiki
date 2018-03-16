@@ -1,7 +1,7 @@
-This library provides a complete implementation of the [Binance WebSocket API](https://www.binance.com/restapipub.html).
+This library provides a complete implementation of the [Binance WebSocket API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md).
 
-### General Information
-#### Dependency Injection
+## General Information
+### Dependency Injection
 
 As shown, each of the web socket clients can be instantiated using the dependency injection `ServiceProvider`.
 ```C#
@@ -9,22 +9,22 @@ var client = serviceProvider.GetService<IAggregateTradeWebSocketClient>();
 ```
 For simplicity, the following examples use the default constructors to instantiate services.
 
-#### Automatic Streaming
+### Automatic Streaming
 The web socket clients include automatic stream control triggered by calls to subscribe/unsubscribe. Streaming begins after the first subscribe and ends after the last unsubscribe.
 
-##### Error Handling
+#### Error Handling
 
 An `Error` event handler can be added to receive `ErrorEventArgs` events.
 ```C#
 client.Error += (s, e) => { /* ... */ };
 ```
 
-#### Combined Streams
+### Combined Streams
 If multiple subscriptions are made using the same client, then that client will automatically use a single web socket to stream data from *multiple* endpoints (combined streams). To avoid using combined streams, instantiate a web socket client for each subscription.
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#general-wss-information)
 
-### Depth Streams
+## Depth Streams
 Get real-time depth update events using an [`IDepthWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/IDepthWebSocketClient.cs). Set a valid limit to utilize the partial depth stream.
 
 Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#partial-book-depth-streams) - Partial Depth Stream\
@@ -51,7 +51,7 @@ Optionally, add a `DepthUpdate` event handler that receives `DepthUpdateEventArg
 client.DepthUpdate += (s, e) => { /* ... */ };
 ```
 
-#### Advanced Usage
+### Advanced Usage
 <details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
@@ -93,7 +93,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </p>
 </details>
 
-### Candlestick Streams
+## Candlestick Streams
 Get real-time candlestick events using [`ICandlestickWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ICandlestickWebSocketClient.cs).
 
 Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#klinecandlestick-streams)
@@ -119,7 +119,7 @@ Optionally, add a `Candlestick` event handler that receives `CandlestickEventArg
 client.Candlestick += (s, e) => { /* ... */ };
 ```
 
-#### Advanced Usage
+### Advanced Usage
 <details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
@@ -161,7 +161,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </p>
 </details>
 
-### Aggregate Trade Streams
+## Aggregate Trade Streams
 Get real-time aggregate trade events using [`IAggregateTradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/IAggregateTradeWebSocketClient.cs).
 
 Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#aggregate-trade-streams)
@@ -187,7 +187,7 @@ Optionally, add a `AggregateTrade` event handler that receives `AggregateTradeEv
 client.AggregateTrade += (s, e) => { /* ... */ };
 ```
 
-#### Advanced Usage
+### Advanced Usage
 <details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
@@ -229,7 +229,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </p>
 </details>
 
-### Trade Streams
+## Trade Streams
 Get real-time trade events using [`ITradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ITradeWebSocketClient.cs).
 
 Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#trade-streams)
@@ -255,7 +255,7 @@ Optionally, add a `Trade` event handler that receives `TradeEventArgs` events fo
 client.Trade += (s, e) => { /* ... */ };
 ```
 
-#### Advanced Usage
+### Advanced Usage
 <details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
@@ -297,7 +297,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </p>
 </details>
 
-### Symbol Statistics (Tickers) Streams
+## Symbol Statistics (Tickers) Streams
 Get real-time 24-hour statistics events using [`ISymbolStatisticsWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ISymbolStatisticsWebSocketClient.cs).
 
 Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#individual-symbol-ticker-streams) - Individual Symbol Streams\
@@ -326,7 +326,7 @@ Optionally, add a `StatisticsUpdate` event handler that receives `SymbolStatisti
 client.StatisticsUpdate += (s, e) => { /* ... */ };
 ```
 
-#### Advanced Usage
+### Advanced Usage
 <details><summary>View an example of instantiating the internal components of the web socket client.</summary>
 <p>
 
