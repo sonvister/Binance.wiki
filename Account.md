@@ -2,8 +2,43 @@
 
 To use the following features of the API you must have a Binance account and create an API-Key. If you haven't already created an account, please use my Referral ID: **10899093** when you [Sign Up](https://www.binance.com/register.html?ref=10899093) (*it's an easy way to give back at no cost to you*).
 
+### Client Orders
+A [`ClientOrder`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serves as a mutable order placeholder (*that can be validated and tested*). Only after the `ClientOrder` is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
+
+#### Validating
+To validate a `ClientOrder` there are a couple of `ClientOrder` extension methods available: `IsValid()` and `Validate()`. The former returns a `bool` result and the later throws an exception with a message. Both use the cached `Symbol` information to determine, among other things, if the `ClientOrder.Quantity` will pass the 'LOT_SIZE' filter for a symbol.
+
+*NOTE*: The static asset/symbol information is only as recent as the latest build, but it can be [updated](https://github.com/sonvister/Binance/wiki#assets-and-symbols).
+
+Reference: [Official Binance API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#filters)
+
+#### Formatting Data
+
+To modify the quantity or price in order to pass validation (*and Binance filters*) there are 3 extension methods on `InclusiveRange` (e.g. `symbol.Quantity`, `symbol.Price`): [`GetUpperValidValue`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs), [`GetValidValue`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs), and [`GetLowerValidValue`](https://github.com/sonvister/Binance/blob/master/src/Binance/Extensions/InclusiveRangeExtensions.cs). The comments provide additional details on how each method works.
+
+#### Test Placement
+Create and *TEST* place a new order. An exception will be thrown if the order placement test fails.
+```c#
+try
+{
+    await api.TestPlaceAsync(new MarketOrder(user)
+    {
+        Symbol = Symbol.BTC_USDT,
+        Side = OrderSide.Sell,
+        Quantity = 0.1m
+    });
+}
+catch (BinanceApiException) { }
+```
+
+*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
+
+Sample console application example [TEST Limit](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceLimitOrder.cs) order, example [TEST Market](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceMarketOrder.cs) order.
+
+Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#test-new-order-trade)
+
 ### Limit Order
-Create and place a new [Limit](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitOrder.cs) or [Limit-Maker](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitMakerOrder.cs) order.
+Create and place a new [Limit](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitOrder.cs) order.
 
 ```C#
 var order = await api.PlaceAsync(new LimitOrder(user)
@@ -14,7 +49,7 @@ var order = await api.PlaceAsync(new LimitOrder(user)
     Price = 10000
 });
 ```
-Limit-Maker are Limit orders that will be rejected if they would immediately match and trade as a taker.
+A [Limit-Maker](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/LimitMakerOrder.cs) order is a Limit order that will be rejected if it would immediately match and trade as a taker. It is the same as creating a 'post-only' limit order.
 
 ```C#
 var order = await api.PlaceAsync(new LimitMakerOrder(user)
@@ -27,8 +62,6 @@ var order = await api.PlaceAsync(new LimitMakerOrder(user)
 ```
 
 *NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
-
-*NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
 
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceLimitOrder.cs).
 
@@ -61,8 +94,6 @@ var order = await api.PlaceAsync(new TakeProfitLimit(user)
 
 *NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
 
-*NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
-
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceMarketOrder.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#account-endpoints)
@@ -80,8 +111,6 @@ var order = await api.PlaceAsync(new MarketOrder(user)
 ```
 
 *NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
-
-*NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
 
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceMarketOrder.cs).
 
@@ -112,32 +141,9 @@ var order = await api.PlaceAsync(new TakeProfit(user)
 
 *NOTE*: For simplicity, [exception handling](https://github.com/sonvister/Binance/wiki/Exception-Handling) and [authentication](https://github.com/sonvister/Binance/wiki/Authentication) are not shown in these examples.
 
-*NOTE*: [Client orders](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/ClientOrder.cs) serve as a mutable order placeholder (*that can be validated and tested*). Only after the client order is placed successfully does an immutable [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) exist.
-
 Sample console application [example](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceMarketOrder.cs).
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#account-endpoints)
-
-### Test Order
-Create and *TEST* place a new order. An exception will be thrown if the order placement test fails.
-```c#
-try
-{
-    await api.TestPlaceAsync(new MarketOrder(user)
-    {
-        Symbol = Symbol.BTC_USDT,
-        Side = OrderSide.Sell,
-        Quantity = 0.1m
-    });
-}
-catch (BinanceApiException) { }
-```
-
-*NOTE*: For simplicity, [authentication](https://github.com/sonvister/Binance/wiki/Authentication) is not shown in this example.
-
-Sample console application example [TEST Limit](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceLimitOrder.cs) order, example [TEST Market](https://github.com/sonvister/Binance/blob/master/samples/BinanceConsoleApp/Controllers/PlaceMarketOrder.cs) order.
-
-Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#test-new-order-trade)
 
 ### Query an Order
 Get an order to determine current status. [`Order`](https://github.com/sonvister/Binance/blob/master/src/Binance/Account/Orders/Order.cs) lookup requires an `Order` instance or the combination of a symbol and the order ID or the client order ID. If an `Order` instance is provided, it will be updated in place in addition to being returned.
