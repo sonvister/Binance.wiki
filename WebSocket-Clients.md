@@ -20,7 +20,14 @@ client.Error += (s, e) => { /* ... */ };
 ```
 
 ### Combined Streams
-If multiple subscriptions are made using the same client, then that client will automatically use a single web socket to stream data from *multiple* endpoints (combined streams). To avoid using combined streams, instantiate a web socket client for each subscription.
+Instead of opening multiple web socket connections, a single web socket can be used to stream data from *multiple* endpoints. If multiple subscriptions are made using the same client, then that client will automatically use combined streams. To avoid using combined streams, instantiate a web socket client for each subscription.
+
+To combine streams of multiple endpoint types (e.g. aggregate trade streams and depth streams), use the same `BinanceWebSocketStream`, `BinanceWebSocketStreamController`, or `BinanceWebSocketStreamPublisher` instance depending on you application. When using the dependency injection framework, a single, application-wide, combined web socket stream can be configured with the following:
+```C#
+serviceCollection.AddBinance(useSingleCombinedStream: true);
+```
+
+*NOTE*: Keep in mind when using combined streams that clients are sharing a single web socket. Any changes to subscriptions, once streaming begins, will interrupt the data flow to all clients when the shared web socket is restarted with a new URI.
 
 Reference: [Binance Official API](https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams.md#general-wss-information)
 
