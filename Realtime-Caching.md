@@ -239,7 +239,7 @@ cache.Subscribe(symbol, interval, evt => {
 cache.Unsubscribe();
 ```
 
-Optionally, add an `Update` event handler that receives [`CandlestickCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/CandlestickEventArgs.cs) events.
+Optionally, add an `Update` event handler that receives [`CandlestickCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/CandlestickCacheEventArgs.cs) events.
 
 ```C#
 cache.Update += (s, e) => { /* ... */ };
