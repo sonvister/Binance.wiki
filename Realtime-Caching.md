@@ -41,7 +41,7 @@ cache.Subscribe(symbol, limit, evt => {
 cache.Unsubscribe();
 ```
 
-Optionally, add an `Update` event handler that receives `OrderBookCacheEventArgs` events.
+Optionally, add an `Update` event handler that receives [`OrderBookCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/OrderBookCacheEventArgs.cs) events.
 
 ```C#
 cache.Update += (s, e) => { /* ... */ };
@@ -107,7 +107,7 @@ cache.Subscribe(symbol, limit, evt => {
 cache.Unsubscribe();
 ```
 
-Optionally, add an `Update` event handler that receives `AggregateTradeCacheEventArgs` events.
+Optionally, add an `Update` event handler that receives [`AggregateTradeCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/AggregateTradeCacheEventArgs.cs) events.
 
 ```C#
 cache.Update += (s, e) => { /* ... */ };
@@ -173,7 +173,7 @@ cache.Subscribe(symbol, limit, evt => {
 cache.Unsubscribe();
 ```
 
-Optionally, add an `Update` event handler that receives `TradeCacheEventArgs` events.
+Optionally, add an `Update` event handler that receives [`TradeCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/TradeCacheEventArgs.cs) events.
 
 ```C#
 cache.Update += (s, e) => { /* ... */ };
@@ -239,7 +239,7 @@ cache.Subscribe(symbol, interval, evt => {
 cache.Unsubscribe();
 ```
 
-Optionally, add an `Update` event handler that receives `CandlestickCacheEventArgs` events.
+Optionally, add an `Update` event handler that receives [`CandlestickCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/CandlestickEventArgs.cs) events.
 
 ```C#
 cache.Update += (s, e) => { /* ... */ };
@@ -305,7 +305,7 @@ cache.Subscribe(symbol, evt => {
 cache.Unsubscribe();
 ```
 
-Optionally, add an `Update` event handler that receives `SymbolStatisticsCacheEventArgs` events.
+Optionally, add an `Update` event handler that receives [`SymbolStatisticsCacheEventArgs`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/Events/SymbolStatisticsCacheEventArgs.cs) events.
 
 ```C#
 cache.Update += (s, e) => { /* ... */ };
