@@ -348,9 +348,6 @@ public interface IJsonPublisherClient<out TPublisher> : IJsonClient
 }
 ```
 
-**TODO**: `IJsonStreamPublisher`
-**TODO**: `IAutoWebSocketStreamPublisher`
-
 ### `IWebSocketPublisherClient`
 This interface extends `IJsonPublisherClient` and uses a web socket stream to provide JSON data. Implementations are responsible for translating application-level arguments into a Binance stream name and coordinating the subscribing of that stream name between the JSON stream (*producer*) and client (*consumer*).
 
