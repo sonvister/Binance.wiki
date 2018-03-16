@@ -90,7 +90,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </details>
 
 ## Aggregate Trade Cache
-Use an [`IAggregateTradeCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/IAggregateTradeCache.cs) (with an [`ITradesWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/IAggregateTradeWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol. Refer to the BinanceTradeHistory sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/BinanceTradeHistory/Program.cs).
+Use an [`IAggregateTradeCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/IAggregateTradeCache.cs) (with an [`IAggregateTradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/IAggregateTradeWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol. Refer to the BinanceTradeHistory sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/BinanceTradeHistory/Program.cs).
 
 ```C#
 // Initialize cache.
@@ -156,7 +156,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </details>
 
 ##  Trade Cache
-Use an [`ITradeCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ITradeCache.cs) (with an [`ITradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ITradesWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol.
+Use an [`ITradeCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ITradeCache.cs) (with an [`ITradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ITradesWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol.
 
 ```C#
 // Initialize cache.
@@ -164,7 +164,7 @@ var cache = new TradeWebSocketCache();
 
 // Subscribe cache to symbol with limit and callback (begin streaming).
 cache.Subscribe(symbol, limit, evt => {
-    // Handle aggregate trade event for symbol.
+    // Handle trade event for symbol.
 });
 
 // ...
@@ -251,7 +251,7 @@ cache.Update += (s, e) => { /* ... */ };
 
 ```C#
 // Initialize cache.
-var cache = new CandlestickTradeCache();
+var cache = new CandlestickCache();
 
 // Initialize stream.
 var webSocket = new BinanceWebSocketStream();
@@ -288,7 +288,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </details>
 
 ##  24-Hour Statistics Cache
-Use an [`ISymbolStatisticsCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ISymbolsStatisticsCache.cs) (with an [`ISymbolStatisticsWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/Api/WebSocket/ISymbolStatisticsWebSocketClient.cs)) to create a real-time, synchronized 24-hour statistics history for a symbol. Refer to the Binance24HourStatistics sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/Binance24HourStatistics/Program.cs).
+Use an [`ISymbolStatisticsCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ISymbolStatisticsCache.cs) (with an [`ISymbolStatisticsWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ISymbolStatisticsWebSocketClient.cs)) to create a real-time, synchronized 24-hour statistics history for a symbol. Refer to the Binance24HourStatistics sample for an [additional example](https://github.com/sonvister/Binance/blob/master/samples/Binance24HourStatistics/Program.cs).
 
 ```C#
 // Initialize cache.
