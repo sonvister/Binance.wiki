@@ -1,6 +1,5 @@
-For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCacheAsync(api)`.
-
-NOTE: Binance adds new traiding pairs regularly, it is not a goal of this project to create a new release just to update the static assets and symbols.
+## Public REST API
+Unless otherwise stated, accessing this information does not require a Binance API-Key or API-secret.
 
 ### Order Book
 Get the [order book](https://github.com/sonvister/Binance/blob/master/src/Binance/Market/OrderBook.cs) (depth of market) for a symbol with optional limit [5, 10, 20, 50, 100, 500, 1000] (default: 100).

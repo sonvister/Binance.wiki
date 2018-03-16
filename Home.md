@@ -65,5 +65,13 @@ DateTimeOffset.FromUnixTimeMilliseconds(timestamp).UtcDateTime;
 ```
 *NOTE*: If you want to convert **UTC** `DateTime` to a timestamp (Unix time milliseconds), use the `ToTimestamp()` extension.
 
+### Assets and Symbols
+For convenience, there are pre-defined static symbols (e.g. BTC_USDT) in the [`Symbol`](https://github.com/sonvister/Binance/blob/master/src/Binance/Symbol.cs) class and static assets in the [`Asset`](https://github.com/sonvister/Binance/blob/master/src/Binance/Asset.cs) class. These static assets and symbols are provided for reference and are updated with each release using the `BinanceCodeGenerator` tool. To update the assets and symbols at runtime, use `Symbol.UpdateCacheAsync(api)`.
+
+#### Update Frequency
+At a minimum, it is recommended to update the cache when an application starts (*as new releases of this library will become less frequent*). An application should also update the cache if a 'LOT_SIZE' or a similar filter failure occurs during order placement after validation passes. However, some changes to this data may not cause an order placement error, but still not give the best result. So, a periodic update should also be done which is application dependent. The [exchange info](https://github.com/binance-exchange/binance-official-api-docs/blob/master/rest-api.md#exchange-information) rate limit weight is 1, so conceivably this data *could* be refreshed frequently.
+
+*NOTE*: Binance adds new traiding pairs regularly, it is not a goal of this project to create a new release just to update the static assets and symbols.
+
 ## Configuration Options
 The following class is used to provide configurable default options: [`BinanceApiOptions`](https://github.com/sonvister/Binance/blob/master/src/Binance/Options/BinanceApiOptions.cs). The `BinanceConsoleApp` demonstrates how these options can be configured using an external JSON file.
