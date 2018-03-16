@@ -156,7 +156,7 @@ using (var controller = new RetryTaskController(webSocket.StreamAsync))
 </details>
 
 ##  Trade Cache
-Use an [`ITradeCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ITradeCache.cs) (with an [`ITradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ITradesWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol.
+Use an [`ITradeCache`](https://github.com/sonvister/Binance/blob/master/src/Binance/Cache/ITradeCache.cs) (with an [`ITradeWebSocketClient`](https://github.com/sonvister/Binance/blob/master/src/Binance/WebSocket/Client/ITradeWebSocketClient.cs)) to create a real-time, synchronized trade history for a symbol.
 
 ```C#
 // Initialize cache.
