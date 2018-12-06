@@ -1,5 +1,5 @@
 # Binance Wiki ![](https://github.com/sonvister/Binance/blob/master/images/logo.png?raw=true)
-A full-featured .NET Binance API library designed for ease of use.
+A full-featured .NET Binance API library.
 
 A complete implementation of the [official Binance Exchange API](https://github.com/binance-exchange/binance-official-api-docs).
 
